@@ -1,6 +1,6 @@
 # Google Play preparation
 
-**Candidate, not submitted.** This is the free, offline Android edition: 162 original illustrations, no ads, no in-app purchases, no accounts or tracking. A device photo or camera capture stays on the device. Unlike the public web and ordinary test APK, the Play edition hides URL input and has no Android internet permission. Do not copy the Play privacy disclosures to the network-capable web or test editions.
+**Candidate, not submitted.** This is the free, offline Android edition: 162 original Povestara storybook illustrations, no ads, no in-app purchases, no accounts or tracking. A device photo or camera capture stays on the device. Unlike the public web and ordinary test APK, the Play edition hides URL input and has no Android internet permission. Do not copy the Play privacy disclosures to the network-capable web or test editions.
 
 ## Publisher details supplied by the owner
 
@@ -15,12 +15,12 @@
 | | English | Română |
 |---|---|---|
 | Name | Puzzley | Puzzley |
-| Short description | Colorful jigsaws with cute animals, rainbows and your own photos. | Puzzle-uri cu animale, curcubee și fotografiile tale. |
+| Short description | Storybook jigsaws with magical friends and your own photos. | Puzzle-uri cu prieteni fermecați și fotografiile tale. |
 | Category | Games → Puzzle | Jocuri → Puzzle |
 
-**English:** Pick a picture from nine illustrated worlds, or make a puzzle from a photo on your device. Start with ten pieces or go all the way to one hundred. Pieces snap together when they match. Start with a guide, hide it for a challenge, or turn on quarter-turns. Try a new soundtrack and enjoy a little celebration when you finish. Play offline, with no ads, accounts or in-app purchases.
+**English:** Pick a picture from nine illustrated collections in Povestara, or make a puzzle from a photo on your device. Start with ten pieces or go all the way to one hundred. Pieces snap together when they match. Start with a guide, hide it for a challenge, or turn on quarter-turns. Pick a layered soundtrack and replay any completed puzzle. Play at your own pace or turn on the optional timer to earn up to three stars at a pace suited to the selected age band. Play offline, with no ads, accounts or in-app purchases.
 
-**Română:** Alege o imagine din nouă lumi ilustrate sau creează un puzzle dintr-o fotografie de pe dispozitiv. Începe cu zece piese sau încearcă o provocare de o sută. Piesele potrivite se prind una de alta. Joacă-te cu imaginea ajutătoare sau ascunde-o, rotește piesele și alege o melodie. Jocul funcționează offline, fără reclame, conturi sau achiziții în aplicație.
+**Română:** Alege o imagine din nouă colecții ilustrate din Povestara sau creează un puzzle dintr-o fotografie de pe dispozitiv. Începe cu zece piese sau încearcă o provocare de o sută. Piesele potrivite se prind una de alta. Joacă-te cu imaginea ajutătoare sau ascunde-o, rotește piesele și alege o melodie. Poți rejuca oricând un puzzle terminat. Încearcă, dacă vrei, jocul cronometrat, cu până la trei stele și timpi adaptați grupei de vârstă alese. Jocul funcționează offline, fără reclame, conturi sau achiziții în aplicație.
 
 ## Before upload or publication
 

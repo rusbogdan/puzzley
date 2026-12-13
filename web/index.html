@@ -72,7 +72,7 @@
             <path d="m94 2 5 9 11 2-8 7 1 10-9-5-10 5 2-10-8-7 11-2Z" fill="#ffc943" stroke="white" stroke-width="3"/>
             <path d="M314 13q1 14 14 16-13 2-14 16-2-14-15-16 13-2 15-16" fill="#ffc943" stroke="white" stroke-width="3"/>
           </svg>
-        </h1>
+        <small>Povestara</small></h1>
         <nav><button class="round fullscreen" data-label="fullscreen" data-icon="fit" hidden></button><button id="language" class="round">RO</button><button class="sound round"></button></nav>
       </header>
       <main>
@@ -111,7 +111,7 @@
     <header>
       <button id="leave" class="round" data-icon="home" data-label="home"></button>
       <button id="preview" data-label="peek"><img alt="" id="thumb"></button>
-      <div class="progress"><strong id="joined" aria-live="polite"></strong><progress id="bar"></progress></div>
+      <div class="progress"><strong id="joined" aria-live="polite"></strong><progress id="bar"></progress><time id="elapsed" hidden></time></div>
       <button id="music" class="round" data-icon="music" data-label="music"></button>
       <button class="sound round"></button>
     </header>
@@ -151,9 +151,24 @@
     <label class="row"><span data-t="guide"></span><input id="guide" type="checkbox" checked></label>
     <label class="row"><span data-t="turns"></span><input id="turns" type="checkbox"></label>
     <p id="turnHelp"></p>
+    <label class="row"><span data-t="timed"></span><input id="timed" type="checkbox"></label>
+    <div id="challenge" hidden>
+      <label for="pace" data-t="pace"></label>
+      <select id="pace"><option value="0">4–6</option><option value="1">7–9</option><option value="2">10+</option></select>
+      <p id="targets"></p>
+    </div>
+    <label class="row"><span data-t="musicSetting"></span><input type="checkbox" id="musicSetting"></label>
     <label for="track" data-t="tune"></label>
     <select id="track"></select>
     <button class="primary close" data-t="done"></button>
+    <button id="erase" class="plain" data-t="erase"></button>
+    <p id="eraseMessage" role="status"></p>
+  </dialog>
+  <dialog id="eraseDialog">
+    <h2 data-t="eraseAsk"></h2>
+    <p data-t="eraseText"></p>
+    <button class="primary close" data-t="cancel"></button>
+    <button class="plain" id="eraseYes" data-t="erase"></button>
   </dialog>
   <dialog id="photo">
     <button class="close round" data-label="close" data-icon="close"></button>
@@ -183,10 +198,10 @@
     <button id="goHome" class="plain" data-t="home"></button>
   </dialog>
   <dialog id="win">
-    <div class="stars" aria-hidden="true">★ ★ ★</div>
+    <div id="result" class="stars" hidden></div>
     <h2 data-t="win"></h2>
     <img id="finished" alt="">
-    <p id="celebrate"></p>
+    <p id="celebrate"></p><p id="temporary" data-t="temporary" hidden></p>
     <button class="primary" id="new" data-t="new"></button>
     <button class="plain" id="again" data-icon="replay" data-t="again"></button>
   </dialog>

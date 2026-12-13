@@ -5,6 +5,14 @@ const {Board,canvas,clamp,turn}=Puzzle;
 const storeMode=document.documentElement.dataset.storeMode==='true';
 const icon=id=>`<svg aria-hidden="true" class="icon"><use href="#i-${id}"></use></svg>`;
 const words={
+  timed:['Play with a timer','Joc cronometrat'],pace:['Age group','Grupă de vârstă'],
+  elapsed:['Time spent playing','Timp de joc'],stars:['stars','stele'],finish:['for finishing','la final'],
+  beaten:['Completed','Rezolvat'],musicSetting:['Music in menus & game','Muzică în meniu și joc'],
+  erase:['Clear progress','Șterge progresul'],eraseAsk:['Clear all progress?','Ștergi tot progresul?'],
+  eraseText:['This removes completion marks and best scores for every puzzle on this device.','Se vor șterge toate marcajele și scorurile puzzle-urilor de pe acest dispozitiv.'],
+  cancel:['Keep my progress','Păstrează progresul'],erased:['Progress cleared.','Progres șters.'],
+  eraseFailed:['Couldn’t clear saved progress.','Nu am putut șterge progresul salvat.'],
+  temporary:['Progress is available only until you close this game.','Progresul e disponibil doar până la închiderea jocului.'],
   settings:['Options','Opțiuni'], earlier:['Previous pictures','Imaginile anterioare'],later:['Next pictures','Imaginile următoare'],
   books:['Picture books','Albume'],guide:['Show picture guide','Arată imaginea pe tablă'],
   turns:['Rotate pieces','Rotește piesele'],turn:['Turn 90° clockwise','Rotește cu 90°'],
@@ -49,7 +57,154 @@ let active=null, guide=true, rotating=false;
 let game=null, selection=null, gesture=null, keys=null, won=false;
 const board=$('board'), ctx=board.getContext('2d'), hitCtx=canvas(1,1).getContext('2d');
 const tray=$('tray');
+// Completion keys depend on story identity + exact piece count, never gallery
+// position or translation. Scores are personal, normalized by the selected pace.
+// We never persist a child's age, name, timer history, photos, or URLs.
+const Progress=(()=>{
+  const prefix='puzzley:povestara:1:';
+  const fallback=new Map();
+  let temporary=false;
+  const key=(scene,n)=>prefix+scene+':'+n;
+  const valid=value=>Number.isInteger(value)&&value>=0&&value<=3;
+  function read(scene,n){
+    if(!scene)return null;
+    const k=key(scene,n);
+    let value=fallback.get(k);
+    if(!temporary)try{
+      const data=localStorage.getItem(k);
+      if(data!==null&&/^[0-3]$/.test(data))value=Math.max(value||0,Number(data));
+    }catch{temporary=true;}
+    return valid(value)?value:null;
+  }
+  function record(scene,n,stars){
+    if(!scene||!valid(stars))return;
+    const k=key(scene,n),best=Math.max(read(scene,n)||0,stars);
+    fallback.set(k,best);
+    if(!temporary)try{localStorage.setItem(k,String(best));}catch{temporary=true;}
+  }
+  function erase(){
+    fallback.clear();
+    try{
+      const keys=[];
+      for(let i=0;i<localStorage.length;i++){
+        const k=localStorage.key(i);
+        if(k?.startsWith(prefix))keys.push(k);
+      }
+      keys.forEach(k=>localStorage.removeItem(k));temporary=false;return true;
+    } catch {temporary=true;return false;}
+  }
+  return {read,record,erase,get temporary(){return temporary;}};
+})();
+
+const Challenge=(()=>{
+  // Initial, intentionally generous design targets, not child-development data.
+  // Search takes longer as the tray fills; rotations and inset silhouettes add work.
+  function limits(n,pace,rotating,magic){
+    const sec=(8+n*[14,9,6][pace]*(1+.17*Math.log2(n/10)))*(rotating?1.55:1)*(magic?1.12:1);
+    return [Math.ceil(sec)*1000,Math.ceil(sec*1.6)*1000];
+  }
+  const rate=(ms,[fast,steady])=>ms<=fast?3:ms<=steady?2:1;
+  function format(ms){
+    // Round up: the elapsed display and inclusive whole-second cutoffs agree.
+    const sec=Math.ceil(ms/1000);
+    return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+  }
+  function clock(now=()=>performance.now()){
+    let started=null,total=0;
+    return {
+      sync(run){
+        if(!run&&started!==null){total+=Math.max(0,now()-started);started=null;}
+        if(run&&started===null)started=now();
+      },
+      elapsed(){return total+(started===null?0:Math.max(0,now()-started));}
+    };
+  }
+  return {limits,rate,clock,format};
+})();
+let timed=false,pace=0,clock=null,clockTicker=0;
+function currentArt(){
+  return picture<0?null:Gallery.id(book,picture);
+}
+function tickClock(){
+  if(!clock)return;
+  $('elapsed').textContent=Challenge.format(clock.elapsed());
+}
+function syncClock(){
+  if(!clock)return;
+  const running=!!game&&!won&&!document.hidden&&!document.querySelector('dialog[open]');
+  clock.sync(running);clearInterval(clockTicker);
+  if(running)clockTicker=setInterval(tickClock,200);
+  tickClock();
+}
+function resetClock(){
+  clearInterval(clockTicker);clock=null;
+  $('elapsed').hidden=true;$('elapsed').textContent='';
+}
+function beginClock(){
+  resetClock();
+  if(!timed)return;
+  clock=Challenge.clock();$('elapsed').hidden=false;
+  label($('elapsed'),t('elapsed'));syncClock();
+}
+document.addEventListener('visibilitychange',syncClock);
+window.addEventListener('pagehide',()=>{clock?.sync(false);clearInterval(clockTicker);});
+window.addEventListener('pageshow',syncClock);
+const dialogs=new MutationObserver(syncClock);
+all('dialog').forEach(el=>dialogs.observe(el,{attributes:true,attributeFilter:['open']}));
+function scoreWin(){
+  clock?.sync(false);
+  const elapsed=clock?.elapsed()||0;
+  const stars=timed?Challenge.rate(elapsed,Challenge.limits(size,pace,rotating,magic)):0;
+  Progress.record(currentArt(),size,stars);
+  $('result').hidden=!timed;
+  $('result').textContent=timed?'★'.repeat(stars)+'☆'.repeat(3-stars):'';
+  label($('result'),timed?stars+' / 3 '+t('stars'):'');
+  $('celebrate').textContent=size+' '+t('total')+'!'+(timed?' · '+Challenge.format(elapsed):'');
+  $('temporary').hidden=!currentArt()||!Progress.temporary;
+  resetClock();
+}
+function updateScores(){
+  for(const el of all('#pictures .picture')){
+    const i=Number(el.dataset.picture);
+    const score=i<0?null:Progress.read(Gallery.id(book,i),size);
+    const badge=el.querySelector('.beaten');
+    const stars=timed&&score?' '+'★'.repeat(score):'';
+    const name=el.querySelector('strong').textContent;
+    badge.hidden=score===null;
+    badge.textContent=score===null?'':'✓ '+size+stars;
+    label(el,name+(score!==null?', '+t('beaten')+' · '+size+' '+t('total')+stars:''));
+  }
+  const scene=currentArt();
+  for(const el of all('.levels button')){
+    const n=Number(el.textContent),done=Progress.read(scene,n)!==null;
+    el.classList.toggle('finished-size',done);
+    label(el,n+' '+t('total')+(done?', '+t('beaten'):''));
+  }
+  const replay=Progress.read(scene,size)!==null;
+  $('play').querySelector('span').textContent=t(replay?'again':'play');
+  $('play').querySelector('use').setAttribute('href',replay?'#i-replay':'#i-play');
+}
+function challengePanel(){
+  $('timed').checked=timed;$('timed').disabled=!!game;
+  $('pace').disabled=!!game;$('pace').value=String(pace);
+  $('challenge').hidden=!timed;
+  const [fast,steady]=Challenge.limits(size,pace,rotating,magic);
+  $('targets').textContent=timed?`${size} ${t('total')} · ★★★ ≤ ${Challenge.format(fast)} · ★★ ≤ ${Challenge.format(steady)} · ★ ${t('finish')}`:'';
+}
+$('timed').onchange=e=>{if(!game){timed=e.target.checked;challengePanel();updateScores();}};
+$('pace').onchange=e=>{if(!game){pace=Number(e.target.value);challengePanel();}};
+$('erase').onclick=()=>$('eraseDialog').showModal();
+$('eraseYes').onclick=()=>{
+  const ok=Progress.erase();updateScores();$('eraseDialog').close();
+  $('eraseMessage').textContent=t(ok?'erased':'eraseFailed');
+};
+$('musicSetting').onchange=()=>{
+  if(Sound.music!==$('musicSetting').checked)Sound.tune();
+  audioUI();
+};
+
 function audioUI(){
+  $('musicSetting').checked=Sound.music;
   all('.sound').forEach(el=>{
     el.innerHTML=icon(Sound.muted?'mute':'sound');
     label(el,t(Sound.muted?'unmute':'sound'));
@@ -59,6 +214,7 @@ function audioUI(){
 all('.sound').forEach(b=>b.onclick=()=>{Sound.toggle();audioUI();});
 $('music').onclick=()=>{if(Sound.muted){Sound.toggle();if(!Sound.music) Sound.tune();}else Sound.tune();audioUI();};
 function choose(){
+  updateScores();
   all('#pictures .picture').forEach(el=>pressed(el,picture===Number(el.dataset.picture)));
   all('.levels button').forEach(el=>pressed(el,Number(el.textContent)===size));
   pressed($('classic'),!magic);pressed($('magic'),magic);
@@ -66,7 +222,7 @@ function choose(){
 function card(src,name,index,handler){
   const el=document.createElement('button');
   el.className='picture';el.dataset.picture=index;
-  el.innerHTML=`<img draggable="false" alt=""><strong>${name}</strong><span class="tick">${icon('check')}</span>`;
+  el.innerHTML=`<img draggable="false" alt=""><strong>${name}</strong><span class="beaten" hidden aria-hidden="true"></span><span class="tick">${icon('check')}</span>`;
   el.querySelector('img').src=src;
   label(el,name);el.onclick=handler;
   return el;
@@ -102,9 +258,10 @@ function toggleGuide(on){
 }
 $('guideBtn').onclick=()=>toggleGuide(!guide);
 $('guide').onchange=e=>toggleGuide(e.target.checked);
-$('turns').onchange=e=>{if(!game) rotating=e.target.checked;};
+$('turns').onchange=e=>{if(!game){rotating=e.target.checked;challengePanel();}};
 $('track').onchange=e=>{Sound.select(Number(e.target.value));audioUI();};
 function options(){
+  challengePanel();audioUI();$('eraseMessage').textContent='';
   $('turns').disabled=!!game;$('turns').checked=rotating;$('guide').checked=guide;
   $('turnHelp').textContent=t('turnHelp')+(game?' '+t('nextGame'):'');
   $('track').replaceChildren(...Sound.songs.map((s,i)=>new Option(s.name[locale],i,false,i===Sound.track)));
@@ -362,8 +519,7 @@ function place(source,x,y,where,q=source.q){
   if(!result){tip(t('retry'));draw();return;}
   won=result.won;active=result.group;renderTray();tip();
   if(won){
-    fit();Sound.win();
-    $('celebrate').textContent=size+' '+t('total')+'!';
+    scoreWin();fit();Sound.win();
     $('finished').src=$('thumb').src;
     $('win').showModal();burst(innerWidth/2,innerHeight*.38,52,$('win'));
     return;
@@ -536,19 +692,19 @@ async function start(){
     won=false;keys=gesture=selection=null;
     $('thumb').src=$('peekImage').src=src;
     $('home').hidden=true;$('game').hidden=false;
-    tray.scrollLeft=0;resize(true);renderTray();tip(t('drag'));audioUI();
+    tray.scrollLeft=0;resize(true);renderTray();tip(t('drag'));audioUI();beginClock();
   } catch(error) {
     console.error(error);Sound.play(false);openPhoto();$('message').textContent=t('badPhoto');
   } finally {document.querySelector('.lobby').inert=false;starting=false;$('play').disabled=false;}
 }
 function home(){
-  tip();Sound.play(false);
+  tip();resetClock();Sound.play(true);
   for(const d of all('dialog[open]'))d.close();
   $('game').hidden=true;$('home').hidden=false;
   tray.replaceChildren();game=gesture=keys=selection=active=null;
   board.width=board.height=1;
   for(const id of ['thumb','peekImage','finished']) $(id).removeAttribute('src');
-  window.scrollTo(0,0);audioUI();
+  window.scrollTo(0,0);audioUI();choose();
 }
 $('play').onclick=start;
 $('new').onclick=$('goHome').onclick=home;

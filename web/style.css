@@ -322,3 +322,32 @@ dialog{max-height:91vh;max-height:91dvh}
   .sideTools{display:flex;gap:7px}
   #tips{max-width:55%}
 }
+/* Povestara story imprint and local, difficulty-specific sticker book. */
+h1{position:relative}
+h1 small{position:absolute;bottom:-6%;right:13%;font-size:clamp(9px,1vw,13px);line-height:1;text-transform:uppercase;letter-spacing:.13em;color:#534097}
+.beaten{position:absolute;top:8%;left:5%;border-radius:22px;padding:4px 8px;background:#156d58;color:#fff4ab;box-shadow:0 2px 6px #22244d3b;font-size:15px;line-height:1.15;letter-spacing:.2px}
+.finished-size:after{content:"✓";position:absolute;right:-4px;top:-7px;background:#167a62;color:white;border:2px solid white;padding:1px 3px;border-radius:20px;font-size:12px;line-height:1.1}
+#elapsed{color:#5444a6;line-height:1.1;font-size:15px;font-variant-numeric:tabular-nums}
+#result{color:#ffc344;text-shadow:0 2px #b76628;letter-spacing:.08em}
+#options label{padding:7px 0}
+#options p{margin:4px 0 9px}
+#options select{margin-bottom:13px}
+#options .plain{font-size:15px;margin-top:8px}
+#options #eraseMessage:empty{display:none}
+#challenge{padding:4px 12px;border-radius:18px;background:#f1eeff}
+#challenge #targets{font-size:14px;color:#59408e}
+#challenge #pace{padding:7px 12px}
+#temporary{font-size:14px}
+@media(max-width:540px),(max-height:540px){
+  .beaten{top:8%;left:5%;font-size:12px;padding:3px 6px}
+  #elapsed{font-size:13px}
+  #options{padding:20px}
+  #options label{padding:5px 0}
+  #options h2{margin-bottom:12px}
+  #options select{font-size:16px;padding:9px}
+  h1 small{bottom:-10%;font-size:8px}
+}
+@media(max-width:365px),(max-height:350px){
+  h1 small{display:none}
+  .beaten{font-size:11px;padding:2px 4px;left:4px;top:4px}
+}
