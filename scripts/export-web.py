@@ -11,6 +11,11 @@ parser.add_argument("--web", type=Path, default=Path(__file__).resolve().parents
 args = parser.parse_args()
 web = args.web
 html = (web / "index.html").read_text(encoding="utf-8")
+mark = b64encode((web / "mark.svg").read_bytes()).decode("ascii")
+html, marks = re.subn(r'(src|href)="mark\.svg"', lambda m: f'{m[1]}="data:image/svg+xml;base64,{mark}"', html)
+if not marks:
+    raise ValueError("Expected the local Puzzley logo")
+
 css = (web / "style.css").read_text(encoding="utf-8")
 font = b64encode((web / "nunito.woff").read_bytes()).decode("ascii")
 license_text = (web / "OFL.txt").read_text(encoding="utf-8")
@@ -32,8 +37,8 @@ def bundle(match):
     return ""
 
 html = re.sub(r'<script defer src="([a-z0-9-]+\.js)"></script>', bundle, html)
-if len(scripts) != 4 or html.count("</body>") != 1:
-    raise ValueError("Expected four classic scripts and one body")
+if len(scripts) != 5 or html.count("</body>") != 1:
+    raise ValueError("Expected five classic scripts and one body")
 html = html.replace("</body>", "\n".join(scripts) + "\n</body>")
 html = html.replace("</body>", f'<script type="text/plain" id="font-license">\n{license_text}\n</script>\n</body>')
 args.output.parent.mkdir(parents=True, exist_ok=True)

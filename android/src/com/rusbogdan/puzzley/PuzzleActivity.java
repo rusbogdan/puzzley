@@ -5,8 +5,16 @@ import android.content.ClipData;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
+import android.graphics.Insets;
 import android.provider.MediaStore;
 import android.view.ViewGroup;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.view.DisplayCutout;
+import android.widget.FrameLayout;
 import android.webkit.CookieManager;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -22,6 +30,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class PuzzleActivity extends Activity {
     private static final String ASSET_HOST = "appassets.androidplatform.net";
@@ -58,6 +68,11 @@ public final class PuzzleActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return !appUrl(request.getUrl());
+            }
+
+            @SuppressWarnings("deprecation")
+            @Override public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return !appUrl(Uri.parse(url));
             }
 
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
@@ -104,8 +119,40 @@ public final class PuzzleActivity extends Activity {
                 return true;
             }
         });
-        setContentView(web, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        web.loadUrl("https://" + ASSET_HOST + "/index.html");
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(0xffe2f6ff);
+        frame.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams layout = getWindow().getAttributes();
+            layout.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(layout);
+            frame.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        Insets safe = insets.getInsetsIgnoringVisibility(WindowInsets.Type.displayCutout());
+                        view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+                    } else {
+                        DisplayCutout cutout = insets.getDisplayCutout();
+                        if (cutout != null) {
+                            view.setPadding(cutout.getSafeInsetLeft(), cutout.getSafeInsetTop(),
+                                    cutout.getSafeInsetRight(), cutout.getSafeInsetBottom());
+                        } else view.setPadding(0, 0, 0, 0);
+                    }
+                    return insets;
+                }
+            });
+        }
+        setContentView(frame);
+        enterImmersive();
+        Matcher engine = Pattern.compile("Chrome/(\\d+)").matcher(settings.getUserAgentString());
+        if (engine.find() && Integer.parseInt(engine.group(1)) < 88) {
+            web.loadDataWithBaseURL("https://" + ASSET_HOST + "/",
+                    "<!doctype html><meta name='viewport' content='width=device-width, initial-scale=1'>"
+                    + "<body style='font:1.2em sans-serif;background:#e2f6ff;padding:1.5em'>"
+                    + "<h1>Puzzley</h1><p>Update Android System WebView, then reopen Puzzley.</p>"
+                    + "<p>Actualizează Android System WebView, apoi redeschide Puzzley.</p></body>",
+                    "text/html", "UTF-8", null);
+        } else web.loadUrl("https://" + ASSET_HOST + "/index.html");
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -140,6 +187,34 @@ public final class PuzzleActivity extends Activity {
         ValueCallback<Uri[]> callback = pending;
         pending = null;
         if (callback != null) callback.onReceiveValue(uri == null ? null : new Uri[]{uri});
+    }
+
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) enterImmersive();
+    }
+
+    @SuppressWarnings("deprecation")
+    private void enterImmersive() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                c.hide(WindowInsets.Type.systemBars());
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() {
+        if (web != null && web.canGoBack()) web.goBack();
+        else super.onBackPressed();
     }
 
     @Override protected void onDestroy() {
