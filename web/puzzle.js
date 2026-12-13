@@ -1,5 +1,5 @@
 // The art is always 1200 by 900 world units (or transposed). A group stores a
-// single TRANSLATION from the solved picture. Moving or spreading it can never
+// single quarter-turn and translation from the solved picture. Moving or spreading it can never
 // introduce drift between its members, and joining tests do not depend on zoom.
 const Puzzle = (() => {
   const layouts = {
@@ -112,34 +112,75 @@ const Puzzle = (() => {
         if(alpha>127) mask.push((py+H/2)/2*stride+(px+W/2)/2);
       }
       a.mask=Int32Array.from(mask); a.bounds={l,r,t,b};
-      a.sprite=canvas(r-l+4,b-t+4);
+      // Retain original SVG artwork at usable display resolution. Cap the
+      // reusable sprite cache at 2x; never allocate a new bitmap per drag.
+      a.scale=source.master&&Math.min(innerWidth/W,innerHeight/H)*(devicePixelRatio||1)>1 ? 2 : 1;
+      a.sprite=canvas((r-l+4)*a.scale,(b-t+4)*a.scale);
       const s=a.sprite.getContext('2d');
-      s.translate(2-l,2-t);
-      s.save(); s.clip(a.path,'evenodd'); s.drawImage(source,0,0); s.restore();
+      s.scale(a.scale,a.scale);s.translate(2-l,2-t);
+      s.save(); s.clip(a.path,'evenodd'); s.drawImage(source.master||source,0,0,W,H); s.restore();
       s.strokeStyle='#ffffffb0'; s.lineWidth=2; s.stroke(a.path);
     }
     return list;
   }
+  // Positive quarter turns follow the canvas's clockwise y-down convention.
+  function turn(x,y,q) {
+    switch(q&3) {
+      case 1:return {x:-y,y:x};
+      case 2:return {x:-x,y:-y};
+      case 3:return {x:y,y:-x};
+      default:return {x,y};
+    }
+  }
   class Board {
-    constructor(source,n,magic) {
+    constructor(source,n,magic,rotating=false) {
       this.source=source;
       this.W=source.width; this.H=source.height;
       this.parts=cut(source,n,magic);
       this.groups=[];
+      this.rotating=rotating;
+      this.angles=this.parts.map(p=>rotating?p.id%4:0);
       this.tray=this.parts.map(p=>p.id);
       for(let i=n-1;i>0;i--){
         const j=Math.floor(Math.random()*(i+1));
         [this.tray[i],this.tray[j]]=[this.tray[j],this.tray[i]];
+        if(rotating){
+          const k=Math.floor(Math.random()*(i+1));
+          [this.angles[i],this.angles[k]]=[this.angles[k],this.angles[i]];
+        }
       }
       this.occupied=new Uint8Array(this.W*this.H);
       this.unit=Math.min(...this.parts.filter(p=>!p.inset).map(p=>Math.min(p.w,p.h)));
       this.tolerance=this.unit*(n===10?.33:.38);
     }
-    group(ids,x=0,y=0) {
+    group(ids,x=0,y=0,q=this.angles[ids[0]]) {
       const boxes=ids.map(id=>this.parts[id].bounds);
       const l=Math.min(...boxes.map(b=>b.l)), r=Math.max(...boxes.map(b=>b.r));
       const t=Math.min(...boxes.map(b=>b.t)), b=Math.max(...boxes.map(b=>b.b));
-      return {ids,x,y,l,r,t,b};
+      const a=turn(l,t,q),z=turn(r,b,q);
+      return {ids,x,y,q,l:Math.min(a.x,z.x),r:Math.max(a.x,z.x),t:Math.min(a.y,z.y),b:Math.max(a.y,z.y)};
+    }
+    rotate(g) {
+      if(!this.rotating)return g;
+      const next=this.group(g.ids,0,0,(g.q+1)%4);
+      // Keep the pivot at the center of the whole cluster, not its first piece.
+      const x=g.x+(g.l+g.r-next.l-next.r)/2,y=g.y+(g.t+g.b-next.t-next.b)/2;
+      return {...next,...this.bound(next,x,y)};
+    }
+    mask(a,q) {
+      if(!q)return a.mask;
+      if(!a.rotated)a.rotated=[];
+      if(!a.rotated[q]){
+        // Rotate the sampling cell centers exactly, then flatten back to the
+        // occupancy stride. Offset indices may be negative until translated.
+        const ox=this.W/4,oy=this.H/4;
+        a.rotated[q]=a.mask.map(index=>{
+          const x=index%this.W-ox+.5,y=Math.floor(index/this.W)-oy+.5;
+          const p=turn(x,y,q);
+          return (p.y+oy-.5)*this.W+p.x+ox-.5;
+        });
+      }
+      return a.rotated[q];
     }
     bound(g,x,y) {
       const round=a=>Math.round(a/2)*2;
@@ -149,13 +190,14 @@ const Puzzle = (() => {
     hit(x,y,ctx) {
       for(let i=this.groups.length-1;i>=0;i--){
         const g=this.groups[i];
-        if(g.ids.some(id=>ctx.isPointInPath(this.parts[id].path,x-g.x,y-g.y,'evenodd'))) return g;
+        const local=turn(x-g.x,y-g.y,-g.q);
+        if(g.ids.some(id=>ctx.isPointInPath(this.parts[id].path,local.x,local.y,'evenodd'))) return g;
       }
     }
     fits(g,x,y,stamp=false) {
       const off=y/2*this.W+x/2, grid=this.occupied;
       for(const id of g.ids) {
-        const mask=this.parts[id].mask;
+        const mask=this.mask(this.parts[id],g.q);
         for(let i=0;i<mask.length;i++) {
           const index=off+mask[i];
           if (stamp) grid[index]=1;
@@ -198,23 +240,24 @@ const Puzzle = (() => {
       }
       return fixed;
     }
-    drop(selection,x,y,view) {
+    drop(selection,x,y,view,q=selection.q) {
       // No live state changes until all groups fit. A cancelled gesture or a
       // failed placement therefore restores the prior group and tray atomically.
-      let current={...selection,...this.bound(selection,x,y)};
+      let current=this.group(selection.ids,0,0,this.rotating?q:0);
+      Object.assign(current,this.bound(current,x,y));
       let others=this.groups.filter(g=>g!==selection);
       const close=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)<this.tolerance;
-      const atHome=close(current,{x:0,y:0});
+      const atHome=current.q===0&&close(current,{x:0,y:0});
       if(atHome) current.x=current.y=0;
       let joined=0;
       while(true) {
         const neighbors=new Set(current.ids.flatMap(id=>[...this.parts[id].links]));
-        const near=others.filter(g=>close(current,g)&&g.ids.some(id=>neighbors.has(id)));
+        const near=others.filter(g=>g.q===current.q&&close(current,g)&&g.ids.some(id=>neighbors.has(id)));
         near.sort((a,b)=>Math.hypot(a.x-current.x,a.y-current.y)-Math.hypot(b.x-current.x,b.y-current.y));
         if(!near.length) break;
         const next=near[0];
         const anchor=!joined&&!atHome?next:current;
-        current=this.group(current.ids.concat(next.ids),anchor.x,anchor.y);
+        current=this.group(current.ids.concat(next.ids),anchor.x,anchor.y,current.q);
         Object.assign(current,this.bound(current,current.x,current.y));
         others=others.filter(g=>g!==next);
         joined++;
@@ -223,8 +266,8 @@ const Puzzle = (() => {
       if(!packed) return null;
       this.groups=packed.slice(1).concat(current);
       this.tray=this.tray.filter(id=>!current.ids.includes(id));
-      return {group:current,joined,atHome,won:current.ids.length===this.parts.length};
+      return {group:current,joined,atHome,won:current.q===0&&current.ids.length===this.parts.length};
     }
   }
-  return {Board, canvas, clamp};
+  return {Board, canvas, clamp, turn};
 })();

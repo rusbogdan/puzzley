@@ -64,7 +64,7 @@ async function gameplay(browser,entry,width,height,touch){
   page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(entry);
   assert.equal(await page.locator('.picture').count(),6);
-  assert.equal(await page.evaluate(()=>[...document.images].filter(el=>el.closest('.picture')).every(img=>img.naturalWidth===1600)),true);
+  assert.equal(await page.evaluate(()=>[...document.images].filter(el=>el.closest('.picture')).every(img=>img.naturalWidth===400)),true);
   assert.equal(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),true);
   await page.click('#language');assert.equal(await page.textContent('#play'),'Joacă');await page.click('#language');
   await play(page);

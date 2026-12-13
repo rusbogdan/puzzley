@@ -1,6 +1,6 @@
 // Original Puzzley picture-book illustrations. The same vector master supplies each
 // preview and the high-resolution raster used by the cutter. No network resources.
-const pictures = (() => {
+const PictureBook = (() => {
   const ink = '#402852';
   const loop = (n, f) => Array.from({length:n}, (_, i) => f(i)).join('');
   const g = (x,y,s,body,r=0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
@@ -155,6 +155,7 @@ const pictures = (() => {
       sprig(52,526,1.56,'#29986e',-5)+sprig(721,545,1.7,'#3bb273',18)+
       straw(100,467,1.4,-12)+straw(180,522,.93,21)+straw(680,491,1.23,9)+straw(746,529,.87,31)+flower(639,565,1.1)+flower(32,568,1.56);
   }
-  return [unicorn,reef,kitten,woodland,dino,bunny].map(draw =>
+  const originals=[unicorn,reef,kitten,woodland,dino,bunny].map(draw =>
     'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 800 600" stroke-linecap="round" stroke-linejoin="round">${draw()}</svg>`));
+  return {ink,loop,g,e,dot,p,line,white,gold,pink,mint,berry,star,glints,cloud,eye,blush,flower,blooms,sprig,hill,rainbow,pine,skies,originals};
 })();

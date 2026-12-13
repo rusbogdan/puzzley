@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-store-mode="false">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,12 +9,17 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script defer src="illustrations.js"></script>
+  <script defer src="gallery.js"></script>
   <script defer src="puzzle.js"></script>
   <script defer src="audio.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-options" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 3v7h-7M20 10a8.6 8.6 0 1 0 .4 5"/><path d="M7 12l5-3 3 5-5 3Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
     <symbol id="i-photo" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/><path d="m3 17 5-4 3 2 5-5 6 6"/></symbol>
     <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
@@ -42,7 +47,7 @@
     </div>
     <div class="lobby">
       <header>
-        <h1 aria-label="Puzzley">
+        <h1 aria-label="Puzzley"><img src="mark.svg" alt="">
           <svg viewBox="0 0 346 106" aria-hidden="true">
             <defs><g id="letters" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" fill="none">
               <path d="M23 79 16 24C67 5 70 53 24 55"/>
@@ -68,15 +73,21 @@
             <path d="M314 13q1 14 14 16-13 2-14 16-2-14-15-16 13-2 15-16" fill="#ffc943" stroke="white" stroke-width="3"/>
           </svg>
         </h1>
-        <nav><button id="language" class="round">RO</button><button class="sound round"></button></nav>
+        <nav><button class="round fullscreen" data-label="fullscreen" data-icon="fit" hidden></button><button id="language" class="round">RO</button><button class="sound round"></button></nav>
       </header>
       <main>
         <section class="choice">
           <div class="row heading">
-            <h2 data-t="pick"></h2>
+            <button id="books" class="chip"></button>
             <button id="openPhoto" class="chip" data-icon="camera" data-t="myPhoto"></button>
           </div>
           <div id="pictures"></div>
+          <div class="row shelf">
+            <button id="settingsBtn" class="chip" data-t="settings" data-icon="options"></button>
+            <nav><button id="earlier" class="round" data-icon="left" data-label="earlier"></button>
+            <strong id="page" aria-live="polite"></strong>
+            <button id="later" class="round" data-icon="right" data-label="later"></button></nav>
+          </div>
         </section>
         <section class="settings">
           <div>
@@ -93,6 +104,7 @@
           <button class="primary" id="play" data-icon="play" data-t="play"></button>
         </section>
       </main>
+      <a id="privacyPage" href="privacy.html" hidden></a>
     </div>
   </section>
   <section id="game" hidden>
@@ -106,8 +118,15 @@
     <div id="surface">
       <canvas id="board" tabindex="0" data-label="board"></canvas>
       <div id="tips" aria-live="polite"></div>
+      <div class="sideTools">
+        <button id="guideBtn" class="round" data-icon="eye" data-label="guide"></button>
+        <button id="playingOptions" class="round" data-icon="options" data-label="settings"></button>
+      </div>
       <div class="boardTools">
-        <button id="hint" class="chip" data-icon="hint" data-t="help"></button>
+        <nav>
+          <button id="hint" class="chip" data-icon="hint" data-t="help"></button>
+          <button id="rotate" class="round" data-icon="rotate" data-label="turn" hidden></button>
+        </nav>
         <nav>
           <button id="out" class="round" data-icon="minus" data-label="out"></button>
           <button id="fit" class="round" data-icon="fit" data-label="fit"></button>
@@ -121,6 +140,21 @@
       <button class="round" id="next" data-icon="right" data-label="next"></button>
     </footer>
   </section>
+  <dialog id="worlds">
+    <button class="close round" data-label="close" data-icon="close"></button>
+    <h2 data-t="books"></h2>
+    <div id="collections"></div>
+  </dialog>
+  <dialog id="options">
+    <button class="close round" data-label="close" data-icon="close"></button>
+    <h2 data-t="settings"></h2>
+    <label class="row"><span data-t="guide"></span><input id="guide" type="checkbox" checked></label>
+    <label class="row"><span data-t="turns"></span><input id="turns" type="checkbox"></label>
+    <p id="turnHelp"></p>
+    <label for="track" data-t="tune"></label>
+    <select id="track"></select>
+    <button class="primary close" data-t="done"></button>
+  </dialog>
   <dialog id="photo">
     <button class="close round" data-label="close" data-icon="close"></button>
     <h2 data-t="myPhoto"></h2>
