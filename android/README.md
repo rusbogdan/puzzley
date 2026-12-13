@@ -1,0 +1,24 @@
+# Puzzley Android debug build
+
+This is a small native Android shell around the same game in `web/`, without remote code, analytics, a server, or an account. Preset puzzles and local photos work without a network connection. A web URL requires a directly accessible HTTPS image that allows browser cross-origin use. The site hosting that image sees the request; Puzzley does not run an image proxy or upload photos.
+
+Requires Android 8 (API 26) or later with an up-to-date Android System WebView. The photo button uses Android's document picker. The camera button delegates to the device camera app, with a temporary file in Puzzley’s private cache; it asks for no camera permission itself. Browse mode falls back to the file picker when no camera app can be launched. After taking a photo, the temporary capture remains in private cache until Android clears it or Puzzley removes it on a later launch after one day.
+
+## Build locally
+
+Install a JDK and Android SDK command-line tools, then install `platforms;android-35` and `build-tools;35.0.0` using SDK Manager. From the repository root in Bash (Linux/macOS or WSL with the matching Linux SDK):
+
+```bash
+export ANDROID_SDK_ROOT=/path/to/android/sdk
+bash android/build-debug.sh
+```
+
+The script compiles Java, creates DEX and resources, aligns the archive, signs it with a local debug key, then verifies alignment and signature. It writes `out/puzzley-debug.apk` by default. Keep the same private debug key if you need to install later builds over this one. Do not commit the key, the output directory, or personal puzzle images. This APK is for local testing, not Play Store distribution. Review the Android install prompt and only install an APK you expect from this project.
+
+Optional USB install with Android SDK Platform Tools and a device you control:
+
+```bash
+adb install -r out/puzzley-debug.apk
+```
+
+Physical-device smoke checklist: open a preset offline, make a two-piece match, import a gallery picture, take a photo, cancel the picker, switch portrait/landscape, and try a compatible HTTPS image. Verify that native camera or gallery dismissal returns directly to the board.
