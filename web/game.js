@@ -234,7 +234,7 @@ function shelf(){
   $('page').textContent=(page+1)+' / 3';
   const items=[];
   for(let i=page*6;i<page*6+6;i++){
-    items.push(card(Gallery.draw(book,i,true),Gallery.label(book,i,locale),i,()=>{picture=i;choose();}));
+    items.push(card(Gallery.source(book,i,true),Gallery.label(book,i,locale),i,()=>{picture=i;choose();}));
   }
   if(custom) items.push(card(custom,t('myPhoto'),-1,()=>{picture=-1;choose();}));
   $('pictures').replaceChildren(...items);choose();
@@ -245,7 +245,7 @@ function browse(delta){
 $('earlier').onclick=()=>browse(-1);$('later').onclick=()=>browse(1);
 $('books').onclick=()=>{
   const items=Gallery.worlds.map((world,w)=>{
-    const el=card(Gallery.draw(w,0,true),world.name[locale],w,()=>{
+    const el=card(Gallery.source(w,0,true),world.name[locale],w,()=>{
       book=w;page=picture=0;shelf();$('worlds').close();
     });
     pressed(el,w===book);return el;
@@ -321,6 +321,19 @@ async function decode(src){
   if(!img.naturalWidth||!img.naturalHeight) throw Error();
   return img;
 }
+// Keep geometry fixed at 1200 x 900. On small devices one 1x sheet is enough.
+// A packed image is already a bitmap, so only the standalone SVG needs flattening.
+const economy=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
+function illustration(img){
+  const dense=!economy&&Math.min(innerWidth/1200,innerHeight/900)*Math.min(devicePixelRatio||1,2)>1;
+  const resolution=dense?4/3:1;
+  let bitmap=img;
+  if(!Gallery.packed){
+    bitmap=canvas(1200*resolution,900*resolution);
+    bitmap.getContext('2d').drawImage(img,0,0,bitmap.width,bitmap.height);
+  }
+  return {width:1200,height:900,bitmap,resolution};
+}
 function raster(img){
   const portrait=img.naturalHeight>img.naturalWidth;
   const w=portrait?900:1200,h=portrait?1200:900;
@@ -338,7 +351,7 @@ function raster(img){
   return sheet;
 }
 async function setPhoto(file,job){
-  if(!file.size||file.size>LIMIT||file.type&&!/^image\/(png|jpeg|webp|gif|avif|bmp)$/i.test(file.type)) throw Error();
+  if(!file.size||file.size>LIMIT||file.type&&!/^image\/(png|jpeg|webp|gif|avif|heic|heif|bmp)$/i.test(file.type)) throw Error();
   const url=URL.createObjectURL(file);
   try {
     const img=await decode(url);
@@ -437,13 +450,15 @@ function resize(reset=false){
   const c=camera,prev=c.k/c.base;
   c.w=board.clientWidth;c.h=board.clientHeight;
   if(!c.w||!c.h) return;
-  c.dpr=Math.min(window.devicePixelRatio||1,2);
+  c.dpr=Math.min(window.devicePixelRatio||1,economy?1.5:2);
   board.width=Math.round(c.w*c.dpr);board.height=Math.round(c.h*c.dpr);
   c.base=.89*Math.min(c.w/game.W,c.h/game.H);
   c.k=c.base*prev;
   if(reset||won) fit(); else {constrain();draw();}
 }
+let pendingPaint=0;
 function draw(){
+  if(pendingPaint){cancelAnimationFrame(pendingPaint);pendingPaint=0;}
   if(!game) return;
   const {w,h,k,dpr}=camera;
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
@@ -452,7 +467,7 @@ function draw(){
   ctx.fillStyle='#fffef9';ctx.fillRect(-6/k,-6/k,game.W+12/k,game.H+12/k);
   if(guide||won) {
     ctx.globalAlpha=won?1:.27;
-    ctx.drawImage(game.source.master||game.source,0,0,game.W,game.H);
+    ctx.drawImage(game.source.bitmap||game.source,0,0,game.W,game.H);
   }
   ctx.restore();
   if(won) return;
@@ -460,7 +475,7 @@ function draw(){
   if(guide) for(const p of game.parts) ctx.stroke(p.path);
   function paint(g,held){
     ctx.save();ctx.translate(g.x,g.y);ctx.rotate(g.q*Math.PI/2);
-    ctx.shadowColor=held?'#4330799c':'#3e466866';ctx.shadowBlur=(held?10:4)*dpr;ctx.shadowOffsetY=(held?7:3)*dpr;
+    ctx.shadowColor=held?'#4330799c':'#3e466866';ctx.shadowBlur=(held?8:economy?0:4)*dpr;ctx.shadowOffsetY=(held?7:3)*dpr;
     // Cast the shadow under the group, not on top of neighboring pieces.
     for(const id of g.ids) {
       const a=game.parts[id];ctx.fillStyle='#73629e';ctx.fill(a.path,'evenodd');
@@ -501,6 +516,7 @@ function renderTray(){
 }
 function burst(x,y,n,host=document.body){
   if(reduced.matches) return;
+  if(economy)n=Math.min(n,12);
   const {colors,glyphs}=Gallery.worlds[book];
   for(let i=0;i<n;i++){
     const el=document.createElement('i'),theta=i*6.283/n,r=n>20?110+Math.random()*180:30+Math.random()*64;
@@ -594,7 +610,7 @@ function moveGesture(e){
     const w=world(pt.x,pt.y);
     d.group={...d.source,...game.bound(d.source,w.x-d.offset.x,w.y-d.offset.y)};
   }
-  draw();
+  if(!pendingPaint)pendingPaint=requestAnimationFrame(()=>{pendingPaint=0;draw();});
 }
 function selectTray(el){
   const id=Number(el.dataset.id);
@@ -681,13 +697,13 @@ async function start(){
   if(starting) return;
   starting=true;$('play').disabled=true;
   document.querySelector('.lobby').inert=true;
-  const src=picture===-1?custom:Gallery.draw(book,picture);
+  const src=picture===-1?custom:Gallery.source(book,picture);
   Sound.play(true);
   try {
     const img=await decode(src);
-    const sheet=raster(img);
-    if(picture!==-1)sheet.master=img;
+    const sheet=picture===-1?raster(img):illustration(img);
     game=new Board(sheet,size,magic,rotating);
+    Sound.playing(true);
     active=null;$('rotate').hidden=!rotating;pressed($('guideBtn'),guide);
     won=false;keys=gesture=selection=null;
     $('thumb').src=$('peekImage').src=src;
@@ -698,7 +714,7 @@ async function start(){
   } finally {document.querySelector('.lobby').inert=false;starting=false;$('play').disabled=false;}
 }
 function home(){
-  tip();resetClock();Sound.play(true);
+  tip();resetClock();Sound.playing(false);Sound.play(true);
   for(const d of all('dialog[open]'))d.close();
   $('game').hidden=true;$('home').hidden=false;
   tray.replaceChildren();game=gesture=keys=selection=active=null;

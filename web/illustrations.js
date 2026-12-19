@@ -19,7 +19,7 @@ const PictureBook=(()=>{
   // During a draw, collect exactly the gradient and stamp definitions used
   // on that page. Nothing here outlives the SVG. No external hrefs.
   let defs,seed;
-  function reset(v){defs=new Map();seed=v;}
+  function reset(v){defs=new Map();seed=v;eyeColor=null;}
   const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const roll=(a,b)=>Math.round(a+(b-a)*rnd());
   const choose=a=>a[roll(0,a.length-1)];
@@ -56,7 +56,7 @@ const PictureBook=(()=>{
     }
     const paper='<pattern id="paper" patternUnits="userSpaceOnUse" width="101" height="94" patternTransform="rotate(-13)">'+L(bits[0],snow,1.3)+L(bits[1],'#763c57',.8)+'</pattern>';
     const veil=R(0,0,800,600,0,ramp([['#ffefcc',0,0],['#ec938f',.78,.018],['#4d1f58',1,.1]],'r'));
-    const img='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+(small?400:1600)+'" height="'+(small?300:1200)+'" viewBox="0 0 800 600" stroke-linecap="round" stroke-linejoin="round"><defs>'+Array.from(defs.values(),d=>d[1]).join('')+paper+'</defs>'+art+veil+'<path opacity=".095" fill="url(#paper)" d="M0 0H800V600H0Z"/></svg>';
+    const img='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+(small?400:1600)+'" height="'+(small?300:1200)+'" viewBox="0 0 800 600" stroke-linecap="round" stroke-linejoin="round"><defs>'+Array.from(defs.values(),d=>d[1]).join('')+paper+'</defs>'+art+veil+'<path opacity=".028" fill="url(#paper)" d="M0 0H800V600H0Z"/></svg>';
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(img);
   }
   const glint=(x,y,k=1,c=snow,r=0)=>stamp('glint'+c,()=>P('M0-18C3-5 4-2 14 0C4 3 2 4 0 18C-2 5-4 3-14 0C-4-2-2-4 0-18Z',c),x,y,k,r);
@@ -81,20 +81,34 @@ const PictureBook=(()=>{
       L('M-70 34C-80 17-28-25-14 2C-6 28 45 38 55-22',snow,4).replace('<path','<path stroke-dasharray="6 8"')+
       L('M39-35l31 25M43-12l25-27',red,7)+dots(cream,[[-57,29,4],[-40,19,3],[41,37,4]]),r);
   }
+  // The reflected sky and rim of light are painted inside the iris, even on tiny faces.
+  let eyeColor;
   function iris(x,y,k,expression='curious',look=0,edge=ink,tilt=0){
     const dark=edge===snow;
-    if(expression==='wink'||expression==='happy'||expression==='sleep'){
-      const d=expression==='sleep'?'M-17-1Q-4 17 17-1M-15 2l-5 6M-8 7l-4 6':'M-16 3C-9-14 7-14 16 3';
-      return g(x,y,k,L(d,edge,5.9),tilt);
+    if(['wink','happy','sleep'].includes(expression)){
+      const closed=expression==='sleep';
+      return g(x,y,k,
+        P(closed?'M-21-3Q0 16 19-4Q1 23-21-3':'M-20 8C-16-13 9-21 20 7Q0-11-20 8',edge)+
+        L(closed?'M-12 5l-6 6M-6 8l-1 6':'M-15-1l-6-4M-11-5l-4-6',edge,2.7),tilt);
     }
+    const [rim,pool]=eyeColor||['#8d409a','#51edfc'];
     return g(x,y,k,
-      E(0,0,19,25,'#fffcf5')+E(look,-1,16,23,grad('#171b3b','#40284d','#ab615e'))+
-      E(look,-8,13.7,14.4,'#291e40')+L('M-17-12Q-1-38 17-14',dark?'#251d44':edge,4)+
-      E(look-6,-10,6.1,7.5,'white')+C(look+7,7,3.8,snow)+L('M-6 15q6 6 12 1','#f5b686',2.4),tilt);
+      E(0,0,20,25,grad('#ddc9f9','#ffffff','#fffef6'))+
+      g(look,0,1,E(0,-1,16.9,23.5,grad('#201441','#382567',rim,pool))+
+        E(0,-5,13.7,17.1,'#211436')+
+        P('M-15 9Q-3 23 14 9Q2 33-15 9',pool)+
+        P('M-10 15Q-2 22 10 15Q-1 25-10 15','#ffffdfba')+
+        many(5,j=>g(0,0,1,E(0,18,1,1.8,'#ffffe990'),32*j-64))+
+        E(-6,-11,6.6,7.7,'white')+C(3,-16,2.6,'white')+C(7,8,3.8,snow)+
+        glint(7,-4,.24,'#fff6bb',12)+C(-8,7,1.6,snow))+
+      P('M-20 4C-25-37 16-40 20-5C15-30-18-32-20 4',dark?'#211936':edge)+
+      P('M-14 17Q-1 30 14 17Q0 34-14 17',dark?'#d992bd':'#722e58'),tilt);
   }
-  const cheek=(x,y,k=1,c='#fb8d83')=>g(x,y,k,bloom(0,0,28,c,.83,17)+
-    L('M-10 3l3-6M-1 4l4-7M8 3l3-6',cream,2.3),-10);
-  const grin=(x,y,k,c=ink)=>g(x,y,k,P('M-14-1Q1 3 14-1C9 22-12 19-14-1',c)+P('M-8 9Q-3 3 8 8Q1 17-8 9','#fe8f84'));
+  const cheek=(x,y,k=1,c='#ff7492')=>g(x,y,k,bloom(0,0,30,c,.87,18)+
+    L('M-10 3l3-6M-1 4l4-7M8 3l3-6',cream,2.4)+C(15,-3,1.7,snow),-10);
+  const grin=(x,y,k,c=ink)=>g(x,y,k,
+    P('M-15-3Q1 4 16-4C12 21-10 21-15-3',c)+
+    P('M-10 0Q1 4 11-1Q1 8-10 0',snow)+P('M-8 9Q-1 4 8 9Q1 17-8 9','#ff7184'));
   // Aru and Nox. The gait sheets separate front/back legs and mane from
   // the head so a bow, a bank, a trot and a nap have different silhouettes.
   function spire(x,y,k,r,darkness=false,jade=false){
@@ -108,21 +122,17 @@ const PictureBook=(()=>{
     const glow=night?'#9dfbff':'#fff7b2',edge=night?'#272150':'#914759',
       coat=night?grad('#5562a3','#394591','#262c63'):grad('#fffde8','#fff8ee','#e8c7d7'),
       shade=night?'#27295a':'#d99fb7',blush=night?'#fa8db4':'#ff8480',
-      lock=night?diag('#fffcd6','#dbf3ff','#9cb8ff','#7a6bd3'):diag('#fff899','#ffd941','#ffa735','#ee6440'),
-      crease=night?'#584686':'#bc5336',rim=night?'#fffadf':'#fff6b8',under=night?'#7586d2':'#f48338',
-      hoof=night?'#a1f7e3':'#fda147',pin=night?'#8ff5ee':'#ed505c';
+      rim=night?'#e1fdff':'#fff9c1',
+      hoof=night?diag('#99feff','#4fd6f3','#5365ba'):diag('#e74d32','#ffd344','#ff9443');
     const nap=pose==='rest',sit=pose==='sit'||nap||pose==='read',air=pose==='fly',leap=pose==='skip',
       point=pose==='point'||pose==='show',bow=pose==='kneel',up=pose==='look'||pose==='cheer',
       jig=pose==='dance'||pose==='cheer';
-    const tail=g(-49,38,1,
-      P('M23-10C-43-13-41-100-111-77Q-159-57-150-119C-195-84-165-42-126-46C-200-12-146 60-193 32C-187 91-128 74-102 41C-100 58-112 69-124 78C-75 81-70 45-52 29Q-33 10 5 18Z',lock,crease,3.8)+
-      P('M-158-95Q-163-62-124-68C-90-81-75-69-58-43Q-91-69-111-59C-141-47-165-58-158-95M-42-10C-110-80-143 22-150 27C-148-36-98-68-42-10Z',rim)+
-      P('M-181 54C-116 88-132-46-50-14C-107-22-116 72-181 54M-100 68Q-74 42-82 21Q-49-6-5 5Q-69-2-72 38Q-76 62-100 68',under)+
-      L('M-181 55C-100 82-131-46-63-31M-108-38Q-141-34-157 11M-98 45C-105 27-62-12-26 4',crease,2)+
-      glint(-144,-9,.52,glow)+C(-130,42,3,glow),nap?-6:air?37:leap?14:jig?32:-20);
+    const plates=UnicornArt.plates(false,night,nap);
+    defs.set(night?'moon':'day',['unicorn',plates.defs]);
+    const tail=g(-68,sit?75:33,1,g(-189,-242,.69,plates.tail),nap?1:air?28:leap?13:jig?19:-9);
     const leg=(x,y,r,k=1,far=false)=>g(x,y,k,
-      P('M-15-9C-24 8-17 20-12 30Q-15 51-12 67Q3 74 19 63C18 40 14 26 19 11Q23 3 20-4',far?shade:coat,edge,3.5)+
-      P('M-12 52Q1 55 18 48L22 66Q6 77-15 69Z',hoof,edge,3.3)+L('M-8 60L-7 65',rim,4),r);
+      P('M-17-10C-27 4-18 17-11 28C-8 39-17 53-12 67Q3 74 19 63C20 44 14 31 19 17Q26 3 19-6',far?shade:coat,edge,3.5)+
+      P('M-12 52Q1 55 18 48L22 66Q6 77-15 69Z',hoof,edge,3.3)+L('M-10 55Q4 58 16 51',rim,2.4)+glint(6,61,.38,rim)+P('M-13 9Q-6 28-9 47Q-1 35-13 9',rim),r);
     const tucked=(x,y,k,r,far=false)=>g(x,y,k,
       P('M-13-11C-27-4-23 23-19 31Q-15 42 13 34L40 28Q46 18 40 3L6 4L4-6',far?shade:coat,edge,3.5)+
       P('M27 5L41 2Q49 12 46 27L30 31Z',hoof,edge,3),r);
@@ -144,32 +154,9 @@ const PictureBook=(()=>{
       bow?leg(-74,40,9,1.1)+tucked(34,81,1.1,10):
       point?leg(-73,54,10,1.02)+leg(34,36,-86,1.04):
       leg(-71,51,17,1.03)+(pose==='greet'?tucked(29,38,1.1,-58):leg(18,53,6,1.06));
-    const mane=g(0,1,1,P('M13-119C-73-131-69-56-128-88Q-134-54-87-53C-133-52-126-14-157-28Q-147 8-107-3Q-119 23-141 21Q-122 58-78 27C-50 13-63 63-37 60Q-6 69-3 32C-37 41-15-5-1-9Z',lock,crease,3.8)+
-      P('M-121-73C-62-53-67-126-8-102Q-29-111-59-82Q-98-43-121-73M-139-15C-92-16-95-55-41-46C-87-22-116 10-139-15M-94 22C-51-17-34 7-46 29Q-54 2-94 22Z',rim)+
-      L('M-98-44Q-54-54-50-69M-124 21C-65 12-65-47-39-35M-71 15C-27 4-64 70-18 46',crease,2.4)+
-      glint(-87,-29,.5,glow),
-      air?16:sit?-9:0);
-    const ear=g(-24,-53,1,P('M33-26Q-1-78-35-75Q-54-3-4 12Z',coat,edge,4)+
-      P('M7-20Q-11-52-25-55Q-29-24-11-8Z',night?'#c08cd3':'#f8938b')+L('M-29-65Q-21-66-18-60',rim,3),nap?-42:air?-18:0);
-    const face=P('M-56-52C-53-108 30-128 65-81Q77-66 78-36Q84-29 102-23C137-6 122 39 85 41C71 45 63 42 51 39Q-26 54-49 10Q-63-13-56-52Z',coat,edge,4)+
-      P('M74-29C85-18 109-24 116 1Q120 28 91 35Q62 44 43 23Q44-8 74-29',night?'#777aa9':grad('#ffe2db','#ffbcbb'))+
-      (jig||leap||air?'':L('M63 14Q77 29 92 21',edge,3.7))+E(102,-3,4.1,5.3,edge)+E(80,0,3.6,4.4,edge)+
-      (jig||leap||air?P('M50 12Q60 30 88 34Q48 48 50 12',edge)+P('M57 29Q61 24 74 35Q64 39 57 29','#f3798a'):'')+
-      iris(19,-23,1.06,nap?'sleep':jig?'happy':'curious',up?2:1,night?snow:ink,7)+
-      L('M-2-40l-8-5M-4-33l-9-2M7-54Q16-60 25-56',night?snow:ink,3.4)+
-      cheek(3,3,1.11,blush)+dots(night?'#ffede8':'#e28170',[[22,5,1.9],[30,7,1.8],[27,1,1.5]])+
-      glint(53,-54,.6,night?glow:'#ffac38');
-    const crest=P('M-72-45C-81-91-41-120-7-116Q23-119 32-132Q31-117 21-109C65-119 43-82 96-85Q67-51 26-75Q35-66 33-61Q0-60-16-84C-15-37-60-38-38-6Q-75-1-72-45Z',lock,crease,3.6)+
-      P('M-61-76Q-38-124 25-100Q-20-111-61-76M-55-53Q-66-85-18-96Q-36-86-55-53M0-97Q24-82 76-81Q49-64 0-97Z',rim)+
-      L('M-46-29Q-52-52-34-63Q-6-82-23-98M-11-91Q8-90 17-76M25-95Q45-76 76-81',crease,2.4)+
-      dots(rim,[[-68,-69,2],[-45,-64,3],[6,-104,3]]);
-    const jewel=g(-58,-35,.92,(night?
-      P('M-7 0Q-43-19-33-46Q2-45 0-10Q15-34 34-28Q40-2 10 1C13 20-15 51 9 80Q-15 81-18 55Q-46 67-69 45Q-25 46-17 7Z',diag('#a6ffed','#3bc2d2','#6962cf'),'#493986',3)+
-      L('M-6-6l-12-18M5-5l12-10M-5 12q-23 18-40 24','#d1ffff',3):
-      many(5,i=>g(0,0,.88,E(0,-12,7.6,13,pin,edge,2),i*72)))+C(0,0,9,yellow,crease,2)+C(-2,-3,3,snow),-12);
+    const mane=g(-15,0,1,g(-248,-203,.65,plates.mane),air?13:sit?-10:0);
     const head=g(nap?24:bow?54:24,nap?23:bow?10:-40,1,
-      ear+face+spire(46,-90,1.02,25,night)+crest+jewel,
-      nap?20:bow?26:up?-25:point?9:air?11:pose==='read'?21:-3);
+      g(-289,-185,.66,plates.head),nap?20:bow?26:up?-19:point?9:air?11:pose==='read'?21:-3);
     return g(17,16,.91,tail+rear+body+fore+mane+head,0);
   }
   // Pose data contains actual limb and face changes, not whole-sprite turns.
@@ -179,8 +166,8 @@ const PictureBook=(()=>{
   }
   function panda(pose){
     const {nap,sit,hop,fly,bow,read,wave,point,show,high,joy,dance}=acting(pose);
-    const fur=grad('#564364','#25213c','#221d34'), trim='#26203f',chin='#f6d8bc',milk=diag('#fffdf0','#fffaf0','#f7ddc9'),
-      leaf=diag('#c3f273','#38c78a','#008879');
+    const fur=grad('#77558c','#392d59','#221c3e','#433060'), trim='#251934',chin='#e0bbde',milk=diag('#fffac2','#fffef8','#fff5f4','#dbb8e4'),
+      leaf=diag('#eaff78','#4df8a7','#0cc796','#046281');
     const toe=(x,y,k,r)=>g(x,y,k,
       P('M-21-26Q-1-45 19-25Q40-3 30 18Q18 32-15 28Q-43 25-32 3Z',fur,trim,4)+
       L('M-26 8Q-28 1-20-6','#89718f',3)+
@@ -192,22 +179,28 @@ const PictureBook=(()=>{
       (waving?g(-1,-67,.94,pads(),5):L('M-20-76q5 14 29 9M-6-86v11M5-84l1 11','#8a7696',3))+
       L('M-17-23L-18-39','#766386',3),r);
     const ears=pair(i=>g(63*i,-77,i,
-      E(0,0,34,32,fur,trim,4)+E(1,3,23,20,'#a16d7e')+E(-6,7,18,16,'#f1a08b')+
+      P('M-29 18C-58-32 19-58 34-14Q47 15 14 33Z',fur,trim,4)+
+      E(1,3,23,20,diag('#512c52','#ee758b','#ffb29c'))+C(12,-15,2.1,cream)+
       L('M-10-25Q9-31 22-15','#967d94',4),i*30,1));
     const head=ears+
-      P('M-84-30Q-73-97-23-94Q-39-105-29-110Q-15-103 6-100Q63-105 83-47L89-26L91-34Q99-25 94-9L99-11C106 20 85 43 61 48Q26 64-24 57C-77 52-103 30-97-16L-89-11Q-96-31-89-38Z',milk,trim,4.4)+
+      P('M-89-34C-82-76-54-100-25-96Q-36-103-36-114Q-19-112-11-108Q-16-114-10-120Q-1-106 17-102Q71-96 87-39L91-24L96-32Q101-20 96-12L102-15C107 18 82 48 53 51Q9 66-37 55C-76 50-102 28-102-11L-93-8Q-102-23-97-36L-90-28Z',milk,trim,4.4)+
       P('M-88 8Q-79 32-37 35Q27 59 87 18Q69 57 7 55Q-74 54-88 8Z',chin)+
-      pair(i=>g((i<0?-30:53),-10,i,
-        P('M-24-22Q-2-45 18-24Q46 1 32 19Q20 38-5 25Q-38 10-24-22Z',fur,trim,2.4)+
-        (nap||joy||(dance&&i<0)?iris(-5,-1,.88,nap?'sleep':'happy',0,snow):iris(-5,-1,.88,'open',i*2,snow,i*-8))+
-        L('M-6-38Q5-47 16-38','#77516a',3.3),0,i===1?.9:1))+
+      P('M-84-36Q-73-91-22-92Q-64-81-84-36M-21-106Q-6-94 13-98Q-1-90-21-106','#fffac5')+
+      P('M-93 2Q-85 28-56 37Q-83 34-93 2M91 4Q81 24 61 36Q88 27 91 4','#ffddbf')+
+      pair(i=>g((i<0?-32:53),-10,i,
+        P('M-24-19C-10-49 14-37 29-16C56 19 29 38 7 28Q-36 19-24-19Z',fur,trim,2.4)+
+        (nap||joy||(dance&&i<0)?iris(-4,-2,1.02,nap?'sleep':'happy',0,snow):iris(-4,-2,1.02,'open',i*2,snow,i*-8))+
+        L('M-8-42Q6-52 15-42','#77516a',3.3),0,i===1?.9:1))+
       cheek(-56,14,1.05)+cheek(72,10,.68)+
-      E(14,18,31,20,snow)+
-      P('M1 7Q14 2 25 7Q29 12 16 17Q5 17 1 7Z',ink)+
+      E(14,18,31,20,grad('#fffefa','#fff2e4'))+
+      P('M1 6Q14 0 25 6Q29 11 15 16Q4 14 1 6Z',grad('#7a405f','#311633'))+
       L('M6 9L11 8','#ac8799',2.4)+
       (nap||read?L('M15 16Q11 28 3 21M15 16Q21 27 26 21',ink,3.3):
         L('M1 20Q16 30 31 18',ink,3.5)+grin(17,21,1))+
-      spire(4,-89,.96,12,false,true)+
+      bloom(14,-137,58,'#b3ff4a',.53)+
+      g(4,-89,1,P('M-17 1Q-9-67 3-80Q10-86 16-2Q4 6-17 1',ramp(['#019983','#90ff69','#ffffb9','#44efab','#028379'],'h'),'#146159',3)+
+        L('M-12-17Q-1-24 14-17M-9-36Q0-42 12-36M-4-53Q4-59 9-54','#057b75',2.6)+
+        L('M-9-14Q-1-18 10-15M-7-33Q3-37 9-33M-3-50L7-52',cream,2)+sparks(9,-79,.78),12)+
       g(-13,-89,.81, P('M0 0Q-25-6-37-25Q-4-25 0 0M11 1Q26-22 49-20Q44-2 11 1',leaf,'#13755d',3)+
         star(8,0,.75,yellow,-8)+glint(6,-2,.36,snow));
     const body=P('M-62 19Q-54 1 5 1Q57 5 61 36Q78 96 40 112C-2 128-83 111-72 72Z',milk,trim,4.3)+
@@ -215,7 +208,9 @@ const PictureBook=(()=>{
       E(-27,79,22,17,'#fff9e9')+L('M-47 85Q-35 104-14 102',chin,4);
     const scarf=P('M-43 44Q-114 19-126 64L-104 61L-103 76Q-89 66-59 70Z',leaf,'#1b595a',3.5)+
       P('M-57 14Q16 39 61 10L63 37Q59 52 21 55L1 78-35 55Q-80 46-57 14Z',leaf,'#1b595a',3.4)+
-      L('M-41 41Q-5 49 23 43M-12 57L1 65L21 48','#a3f598',3);
+      P('M-116 51Q-94 31-63 46Q-86 43-116 51M-49 36Q-26 50 42 35Q-8 56-49 36','#c9ff80')+
+      L('M-54 42Q-4 64 48 43M-12 57L1 65L21 48','#a3f598',2.4)+
+      many(5,j=>glint(-43+j*20,44+Math.sin(j*.79)*8,.23,cream));
     const legs=sit||bow?pair(i=>g(i*44,98,.9,E(0,0,31,36,fur,trim,4)+pads(),i*26)):
       hop||fly||dance?toe(-52,92,1,44)+toe(49,fly?68:96,.99,-42):
       toe(-41,110,.97,9)+toe(40,109,.92,-17);
@@ -236,7 +231,7 @@ const PictureBook=(()=>{
   }
   function mac(pose,item){
     const {nap,sit,hop,fly,bow,read,wave,point,show,high,joy,dance}=acting(pose);
-    const down=diag('#fffbc1','#ffdc5f','#ffa239'), bill=grad('#ffbc43','#ff8d31','#e95d30'),rim='#963d38',
+    const down=diag('#fffca8','#ffe545','#ffb326','#ef6528'), bill=grad('#ffde56','#ffa321','#ef5237'),rim='#963d38',
       navy='#21355d',blue=diag('#4cc8d8','#2676b9','#3a439b'),leather=grad('#dc7d39','#ae4830');
     const foot=(x,y,k,r)=>g(x,y,k,P('M-14-26Q-3-31 8-24L12-11Q24-16 42 1Q46 15 31 12Q23 24 11 17Q-4 23-22 14Q-31 6-17-9Z',bill,rim,3.5)+
       L('M27 8Q16 1 9 2M8 11Q-2 3-9 4','#c15434',3),r);
@@ -253,13 +248,17 @@ const PictureBook=(()=>{
       L('M-39-39Q-38-50-21-61M48-36Q48-56 34-65',navy,2.6)+
       P('M-60-15Q0-34 60-27L65-4Q-4-4-61 8Z',navy,navy,4)+
       L('M-56-8Q-7-26 59-20','#ffd957',5)+
+      L('M-49-2Q-4-17 59-14','#fefea1',1.8)+
+      P('M-78-38Q-77-64-51-60Q-65-57-78-38M-17-72Q14-96 42-69Q16-80-17-72','#fffec3')+
+      many(5,j=>C(j*8+23,-21,1.5,cream))+
       P('M-39-2Q60-21 105-9C100 9 44 14-39 3Z',blue,navy,4)+
       L('M27 4Q68 8 96-6','#79d9ff',3)+
       C(8,-30,20,'#feaf47',navy,3)+C(8,-30,15,navy)+
-      star(8,-31,.61,yellow,-9)+shine(8,-30,1.06),-10);
-    const face=P('M-72-52Q-52-102 5-99Q68-102 75-36Q91-17 78 7Q69 42 10 51Q-52 55-79 26L-91 10L-82 10Q-96-9-85-27L-80-19Z',down,rim,4)+
-      P('M-64-31Q-59-62-23-57Q31-73 52-45Q81 5 50 24Q-2 56-46 22Q-73 20-67-11Z','#fff2a1')+
-      iris(-7,-17,1.02,nap?'sleep':joy?'happy':'curious',2)+iris(54,-23,.73,nap?'sleep':joy?'wink':'curious',1,ink,-4)+
+      star(8,-31,.66,diag('#fffe92','#ff9022'),-9)+glint(21,-47,.66)+shine(8,-30,1.06),-10);
+    const face=P('M-79-40C-74-126 74-128 76-35Q98-14 77 17C46 68-56 58-87 20Q-76 23-70 18Q-93 10-95-13L-84-7Q-95-18-91-38L-82-29Z',down,rim,4)+
+      P('M-64-31Q-59-62-23-57Q31-73 52-45Q81 5 50 24Q-2 56-46 22Q-73 20-67-11Z',grad('#ffce4d','#fff3a7','#ffe86e'))+
+      P('M-74-34Q-78 3-49 15Q-83 7-74-34','#fffec4')+
+      iris(-7,-17,1.13,nap?'sleep':joy?'happy':'curious',2)+iris(54,-23,.73,nap?'sleep':joy?'wink':'curious',1,ink,-4)+
       L('M-19-49Q-9-54 1-50M44-51Q53-58 61-52',rim,3.3)+
       cheek(-41,5,1.01,'#f78841')+cheek(65,-5,.61,'#fa7639')+
       (nap?P('M3 8Q36-9 76 1Q107 3 95 17Q67 33 32 20Z',bill,rim,3.8):
@@ -313,9 +312,14 @@ const PictureBook=(()=>{
       L('M-78-37Q-75-63-41-66L-22-67','#e5ffeb',6)+C(-11,-68,3,snow)+
       P('M-66-19Q-64-49-26-49L50-45Q75-42 74-11L72 11Q71 42 37 43L-33 42Q-66 37-67 13Z',grad('#18345a','#213e65','#156778'),edge,4.5)+
       P('M-60 0L-60-21Q-55-43-28-43L47-40Q63-36 66-31Q4-40-60 0Z','#467c98')+
+      P('M-81 17Q-76 47-49 46L57 49Q77 45 82 24Q84 59 35 56L-46 53Q-82 49-81 17','#146286')+
+      L('M-72-23Q-69-54-26-55L42-50M-55 39Q-31 50 40 48','#a4ffef',2.8)+
+      many(3,j=>C(-38+8*j,-60,2.35,j?'#1686ac':cream))+
+      pair(i=>C(i*77,20,4,brass,edge,1.6)+L('M'+(i*77-1)+' 21l2-2',edge,1))+
+      P('M-56 4L-13-41H0L-52 12M-44 17L8-41H14L-43 25','#b8ffff29')+
       pair(i=>g(i*36+9,-5,i<0?1:.86,
         nap||joy?iris(0,1,.75,nap?'sleep':'happy',1,'#8dfff5'):
-        bloom(0,0,30,'#49fff4',.6)+E(0,-2,11,18,grad('#e1fff2','#67ffe3'))+C(-3,-8,4,snow)))+
+        bloom(0,0,30,'#49fff4',.6)+E(0,-2,11,18,grad('#e1fff2','#67ffe3'))+C(-3,-8,4,snow)+glint(5,4,.34,snow)))+
       L(nap?'M3 18q6 3 12 0':'M-4 15Q7 32 19 14','#9ffff3',4)+
       pair(i=>g(i*47+7,17,1,L('M-8 3l3-6M0 3l3-6M8 3l3-6','#ff9781',3)))+
       star(54,-56,.6,yellow,4);
@@ -340,14 +344,17 @@ const PictureBook=(()=>{
     const one=fly||joy||wave||dance?fan(-44,29,fly?1.15:.99,fly?17:joy?49:29):folded(-51,45,.96,read?-44:-3);
     const two=fly||point||joy||show?fan(47,30,fly?-1.12:-.97,fly?-18:joy?-60:point?-5:11):folded(57,38,-.95,read?48:5);
     const face=P('M-78-47Q-84-50-95-91Q-95-111-76-102L-32-80Q-5-95 34-82L79-108Q104-110 87-70L79-50C116 35 50 61 6 63Q-54 64-77 30Q-101-8-78-47Z',plum,bark,4)+
-      P('M-82-87Q-65-84-50-70L-71-64ZM59-74Q61-77 82-91Q78-74 70-68Z','#ffcb83')+
+      P('M-86-95Q-63-86-50-70L-71-64ZM53-72Q61-77 87-97Q78-74 70-65Z',diag('#ffb384','#ff6778'))+
+      pair(i=>g(0,0,i,P('M44-60Q66-53 77-75L70-59Q84-60 87-68Q80-48 59-48','#ffe794'),0,1))+
       P('M1-36C-39-89-85-39-74 6Q-68 49 1 57Q68 48 78 8C92-57 29-74 1-36Z',grad('#ffe7ae','#ffe7ca','#ffc982'))+
+      pair(i=>g(i*38+3,-2,i,P('M8-21Q22-13 31-27Q29-12 16-10L29-11Q23-5 16-5','#51223d'),0,1))+
       pair(i=>iris(i*38+3,-2,i<0?1.11:1.04,nap?'sleep':joy?'happy':'curious',high?1:0,ink,i*7))+
       pair(i=>cheek(i*54,25,.75,'#fe7260'))+
       many(3,i=>g((i-1)*15,-62+(i%2===0?0:8),.9,P('M-7-11L7-12Q4-1-1 2Z','#ffcf80'),(1-i)*18))+
       L('M-74-7L-89-17M-3-7Q5-15 10-7M77-9L89-18','#5c3448',7)+
       pair(i=>g(i*38+3,0,1,C(0,0,34,'#dae9fa0f','#543045',7)+C(0,-1,34,'none','#ffb642',3.6)+
-        L('M-29-11Q-25-24-11-28','#fff7a4',4.7)))+
+        L('M-29-11Q-25-24-11-28','#fff7a4',4.7)+
+        P('M-32 1L0-32Q10-32 15-28L-27 17Z','#ffffef36')+glint(22,-26,.52)))+
       P('M-9 13Q0-2 17 10Q18 20 4 33Q-10 23-9 13Z',diag('#ffd954','#f08234'),bark,3)+
       L('M-4 13l4-2',cream,3)+
       g(-65,-65,.85,flower(0,0,.68,-3,'#ec4e5e')+leaf(-12,-7,.71,-89,'#6fb051'));
@@ -368,7 +375,7 @@ const PictureBook=(()=>{
       Z:['#262b63','#89e8fc','#449bd5','#3a5bb3','#394797','#e85057'],
       T:['#211833','#565071','#373152','#241f41','#201935','#e69d36']
     }[who];
-    const coat=diag(light,base,shade), stripe=who==='T'?'#ffcdab':rim;
+    const coat=diag(light,base,shade,who==='T'?'#674074':'#994988'), stripe=who==='T'?'#ffcdab':rim;
     const paw=(x,y,r,k=1,far=false)=>g(x,y,k,
       P('M-15-11Q-11-24 13-16Q23-9 14 29Q17 35 11 41Q-18 50-16 31Z',far?shade:coat,rim,3.3)+
       L('M-12 3Q2 6 9 2M-11 16Q1 20 10 15',tiger,4.4)+
@@ -393,16 +400,17 @@ const PictureBook=(()=>{
     const arms=long?paw(48,31,-73,1.17,true)+paw(17,44,-59,1.07):
       (wave||joy?paw(-31,43,123,1.23):paw(-38,49,nap?-61:bow?-31:show?45:-9,1))+
       (point||joy||show?paw(39,44,joy?-137:point?-105:-79,1.18):paw(40,47,bow?-52:nap?47:dance?-105:7,1));
-    const head=P('M-81-47C-88-71-89-104-73-112Q-61-120-36-95L-20-77Q0-83 26-75Q50-107 71-109Q89-105 79-43Q94-17 89-3L96-8Q95 35 47 50Q1 67-53 48Q-89 34-96-3L-88 3Q-91-24-81-47Z',coat,rim,4.3)+
+    const head=P('M-81-47C-88-71-89-104-73-112Q-61-120-36-95L-20-77Q-17-83-24-92Q-6-90 3-83L1-91Q15-88 26-75Q50-107 71-109Q89-105 79-43Q94-17 89-3L96-8Q95 35 47 50Q1 67-53 48Q-89 34-96-3L-88 3Q-91-24-81-47Z',coat,rim,4.3)+
       P('M-69-52Q-78-77-70-96Q-54-92-40-71ZM43-70Q57-90 68-93Q74-75 65-52Z','#ff9e9c',rim,2.6)+
+      pair(i=>g(0,0,i,P('M43-68L65-88L61-76Q56-75 51-65L67-71L60-58Z','#ffe2b3'),0,1))+
       P('M-33-72Q-28-61-16-48L-13-75M-7-77Q-5-56 4-44Q13-55 12-75M21-74L22-52L38-68',tiger)+
       P('M-81-25L-58-16L-84-14M-85-3L-59 2L-80 12M84-21L68-14L85-12M86-2L69 1L83 9',tiger)+
-      P('M-67 16Q-26 8 3-7Q31 14 75 13C59 63-45 68-67 16Z',grad('#fffbdf','#ffd5af'))+
-      iris(-29,-14,1.01,nap?'sleep':joy?'happy':'curious',2,who==='T'?snow:ink,4)+
+      P('M-74 16C-31 21-23-12 4-7Q33 15 73 12L65 20L77 21Q62 44 31 48Q-44 58-74 16Z',grad('#fffbdf','#ffd5af'))+
+      iris(-29,-14,1.1,nap?'sleep':joy?'happy':'curious',2,who==='T'?snow:ink,4)+
       iris(44,-17,.92,nap?'sleep':joy||wave?'wink':'curious',2,who==='T'?snow:ink,-7)+
       L('M-47-39Q-37-48-27-44M39-45Q48-48 54-41',stripe,3.2)+
       cheek(-52,10,.88)+cheek(61,6,.68)+
-      P('M-3 6Q3-2 15 3Q19 7 7 15Q0 12-3 6Z','#f87972',rim,2.3)+
+      dots(ink+'99',[[-19,15,1.3],[-25,12,1.9],[28,9,1.6],[33,13,1.5]])+P('M-3 6Q3-2 15 3Q19 7 7 15Q0 12-3 6Z','#f87972',rim,2.3)+
       L('M7 14Q1 26-13 17M7 14Q20 25 25 14',ink,3.3)+(!(nap||high||sit)?grin(7,19,.78):'')+
       pair(i=>g(i*61,14,i,L('M0 0L42-14M-1 6L53 5M0 12L33 23',who==='T'?cream:rim,2.6),0,1))+
       (who==='Z'?g(-60,-56,.76,star(0,0,1,yellow,-15)+glint(-5,-5,.56)):who==='T'?g(-46,-55,.65,P('M-9-17Q-10 10 18 4Q8 23-10 14Q-27 4-9-17',cream)):'');
@@ -423,7 +431,8 @@ const PictureBook=(()=>{
       P('M20 6Q40-4 59 7Q42 29 20 14Z','#fa907d'),i*10,1))+
       P('M-71-16Q-68-72 0-68Q73-74 71-8Q68 67 5 65Q-62 63-71-16Z',nose,edge,4)+
       E(1,34,43,27,'#ffe0b6')+
-      iris(-29,2,.8,nap?'sleep':joy?'happy':'curious')+iris(31,2,.79,nap?'sleep':joy?'happy':'curious')+
+      many(4,j=>g(j*28-41,-48,.66, P('M-21-6Q-13-20 0-12Q10-8 0 1Q4-10-8-9Z',snow),j*27))+
+      iris(-29,2,.89,nap?'sleep':joy?'happy':'curious')+iris(31,2,.79,nap?'sleep':joy?'happy':'curious')+
       cheek(-46,23,.72)+cheek(46,23,.72)+
       P('M-10 24Q0 20 12 24Q10 32 0 34Q-10 30-10 24Z',ink)+
       L('M0 34Q-5 44-13 38M0 34Q5 44 14 37',ink,3)+
@@ -455,7 +464,8 @@ const PictureBook=(()=>{
       P('M-52-53Q-8-123 50-76Q74-59 73-25C137-13 117 45 68 45Q-16 65-61 24L-105 26L-87 5L-114-17L-76-28L-92-56Z',coat,edge,4)+
       P('M-26 8Q8-13 63-22Q119-20 103 20Q85 49 9 43Q-23 38-26 8Z',grad('#e0f58a','#ffdf90'))+
       E(64,-3,3.8,5.6,edge)+E(89,-5,4.3,5.3,edge)+
-      iris(-7,-23,1.06,'curious',2)+iris(48,-33,.71,'curious',2)+
+      many(4,j=>g(-53+j*12,-21-j*8,.58,P('M-11 0Q-1-19 10-2Q-2 10-11 0',diag('#fff78a','#5defb2')),j*16))+
+      iris(-7,-23,1.12,'curious',2)+iris(48,-33,.71,'curious',2)+
       cheek(-33,4,.9)+L('M3 16Q46 43 89 12',edge,3.2)+
       P('M12 21L29 26L16 36Z',snow,edge,2.7)+P('M67 24L79 17L80 31Z',snow,edge,2.5)+
       many(3,i=>g(i*15-38,-63-i*8,.8,P('M-8-5Q-16-25-1-31Q15-30 9-5Z','#f9813e',edge,3.5),i*13-34))+
@@ -509,7 +519,9 @@ const PictureBook=(()=>{
       L('M-99-42Q-105-74-72-60M-111 17Q-108-8-89 2M-91 48Q-69 49-73 34M-49-33Q-68-20-52-6','#854f68',4.4)+
       g(-67,-28,1,P('M2-14Q-31-30-28-5Q-16 5 0 0L-10 34L14 23L14-7Z',scarf,wash,3.5)+star(4,-9,.71,yellow),-12),14);
     const forehead=P('M-61 8Q-84-33-46-70Q-9-103 41-76Q84-52 73 9Q58 54 8 52Q-42 54-61 8Z',skin,edge,3.6)+
-      pair(i=>iris(11+i*32,-7,i<0?.85:.78,joy?'happy':'curious',high?1:2,ink,i*-4))+
+      P('M-60-14Q-68 3-44 24Q-52 6-53-16M-51-23Q-29-20-14-35L7-26L31-30Q62-21 70-14L54-55L-37-54Z','#832d4c47')+
+      (leia?pair(i=>g(11+i*32,-7,i,P('M8-16Q14-7 25-22Q23-10 14-8L24-10L14-3',ink),0,1)):'')+
+      pair(i=>iris(11+i*32,-7,i<0?.95:.87,joy?'happy':'curious',high?1:2,ink,i*-4))+
       L('M-42-31Q-30-38-16-30M38-32Q48-38 58-31',darkHair,4.7)+
       L('M8 7Q5 13 14 12',leia?'#953d3b':'#e37253',3.4)+
       cheek(-42,14,.9,leia?'#ec6749':'#ff7b5c')+cheek(56,10,.72)+
@@ -517,6 +529,7 @@ const PictureBook=(()=>{
     const smile=grin(12,21,.98,leia?ink:'#5d2033')+L('M4 23Q11 25 19 23',snow,2.6);
     const beard=P('M-64-18Q-53 20-29 17Q-11 28 8 13Q15 11 22 17Q55 26 72-9Q78 64 16 72Q-3 81-18 68Q-46 65-45 47Q-74 35-64-18Z',mane,edge,3.4)+
       P('M-3 19Q10 10 28 18Q44 41 10 45Q-17 42-3 19Z',skin)+
+      P('M-55 17Q-51 49-24 51L-29 41Q-9 68 19 64L6 55Q36 63 58 34Q45 57 16 66Q-3 79-19 62Q-48 60-55 17','#67274888')+
       L('M-50 24Q-43 35-36 37M-34 46Q-30 52-20 51M22 56Q33 52 33 47','#d2693e',4);
     const hair=leia?
       P('M-70-1Q-104-46-67-87Q-41-111 3-102Q27-110 48-86Q86-69 77-15Q57-22 45-52Q23-28-8-40Q-38-26-57-33Q-54-16-70-1Z',mane,darkHair,4)+
@@ -590,23 +603,25 @@ const PictureBook=(()=>{
   // Backgrounds are assembled back-to-front. Distant forms take the colour
   // of the air; the edge plants have inked highlights and richer saturation.
   const airLight=[
-    ['#48b9dd','#7bdde6','#fff4ba','#fff9d6','#78bdb1','#38a39c','#bde463','#63bf63','#1c9585','#115559'],
-    ['#ff887d','#ffc092','#fff8a9','#fff1cb','#cc927f','#9d817c','#ffd36b','#f69553','#8d6562','#55396b'],
+    ['#466fdb','#58cfff','#fff5cc','#fff8dc','#8dacee','#479ecd','#d9f475','#53d680','#099f8a','#115559'],
+    ['#cf60aa','#ff9e7b','#fff8a9','#fff1cb','#cc927f','#9d817c','#ffd36b','#f69553','#8d6562','#55396b'],
     ['#7863ca','#fa92b5','#ffe786','#ffe4a3','#b679a5','#99629a','#faad68','#bd6978','#755388','#4c3267'],
-    ['#162346','#2f438c','#9281d9','#c9deff','#735ca9','#554990','#8877ca','#5650a0','#273975','#152448'],
+    ['#11153d','#3a45a6','#9281d9','#c9deff','#735ca9','#554990','#8877ca','#5650a0','#273975','#152448'],
     ['#36598b','#769bc2','#f4eaba','#dde6fa','#849bbc','#5e8498','#94c4a4','#4d9b8e','#285577','#1f3554']
   ];
   const leaf=(x,y,k,r,c='#30a974',line='#cdf27b')=>stamp('leaf'+c+line,()=>
-    P('M-3 2C-8-20 1-30 41-32Q39-1 0 4Z',c)+P('M3 0Q15-18 39-30Q35-7 3 0Z','#512e5b27')+
-    L('M-4 5Q15-12 30-22',line,2.1),x,y,k,r);
+    P('M-3 2Q-8-27 21-26Q34-25 43-37Q39 0 2 4Z',diag(line,c,c))+
+    P('M4-9Q12-26 34-28Q16-22 4-9','#fffdbc85')+P('M3 0Q15-18 39-30Q35-7 3 0Z','#512e5b27')+
+    L('M-4 5Q15-12 30-22M10-7L10-16M17-12L27-10',line,1.65),x,y,k,r);
   const apple=(x,y,k,r=0)=>stamp('apple',()=>
     P('M-1-18C-26-37-40 0-22 20Q-11 33 0 26Q14 34 25 14Q41-21 17-24Q5-25-1-18',diag('#ff9c5e','#f44639','#be264d'),'#982748',2.8)+
     L('M0-12Q2-31-9-39','#704138',4)+L('M-4-15Q1-13 6-16','#9d2636',3)+
     leaf(-1,-30,.61,20)+L('M-20 0q1-12 9-13','#ffdf9a',5)+C(-19,8,2.9,'#ffb77a'),x,y,k,r);
   const flower=(x,y,k,r=0,c='#fff6d5')=>stamp('petal'+c,()=>
-    many(7,i=>g(0,0,1,P('M-3 0C-34-38 15-46 6-2Z',c),51.43*i))+
-    many(7,i=>g(0,0,1,L('M0-6L-2-18','#ec674748',2),51.43*i))+
-    C(0,0,11,'#eb7046')+C(-1,-2,9,'#ffcf3e')+C(-5,-6,3,'#fffdc2'),x,y,k,r);
+    many(6,i=>g(0,0,1,P('M0 0C-8-5-23-21-10-30Q-4-34 0-30Q8-36 13-27C22-15 6-1 0 0',
+      grad(snow,c,c,'#ea645e'))+P('M-11-18Q-13-30-2-29Q-10-26-11-18M1-9L6-23L0-16L-4-19Z','#fffbc290'),60*i))+
+    C(0,2,12,'#ba214744')+many(10,j=>g(0,0,1,C(0,-12.3,1.55,cream),36*j))+
+    C(0,0,11,diag('#fff879','#ffbf14','#f16a31'))+C(-3,-4,3.8,snow),x,y,k,r);
   const tuft=(x,y,k,c,t)=>stamp('tuft'+c+t,()=>
     P('M-38 3Q-41-22-70-65Q-45-68-8-24Q-24-77-7-107Q11-92 7-41Q19-75 56-83Q34-48 24-19Q49-48 73-36Q46-20 39-2Z',c)+
     L('M-6-88Q-9-54 1-15M-13-8Q-28-36-46-47M20-17Q23-34 40-62',t,3.2),x,y,k);
@@ -617,10 +632,11 @@ const PictureBook=(()=>{
   }
   function clouds(x,y,k,c,shade,r=0){
     return stamp('cloud'+c+shade,()=>
-      P('M-154 25Q-153 5-105-3Q-110-24-76-25C-85-89 17-102 21-45Q73-77 82-21Q117-23 118 3Q173 10 151 23C106 46-116 51-154 25Z',grad(c,shade))+
-      P('M-147 21Q-132 5-92 3Q-91-22-66-14Q-69-44-35-56Q-56-38-48-2Q-72-7-76 9Q-117 11-147 21',c)+
-      L('M-30-64Q-4-72 7-49M29-32Q58-49 70-22',c,7)+
-      E(-144,47,37,5,shade)+E(-193,45,7,3,shade)+E(134,37,56,4.8,c),x,y,k,r);
+      P('M-184 23Q-169 14-137 14Q-135-3-99-5C-101-32-76-52-48-45C-38-119 66-123 78-36Q115-49 124-14Q147-19 156 8Q191 9 212 21C172 30 127 26 100 35C62 46 36 27 4 35Q-38 49-79 32Z',grad(c,c,shade,shade))+
+      P('M-134 16Q-122-9-88 2Q-94-39-49-39Q-26-31-26-9C-64-26-74 8-66 16Q-95 2-105 19L-148 20M-48-42C-30-131 67-108 77-37Q58-77 31-63Q14-54 19-33Q-18-68-48-42M69-24Q98-55 119-16Q92-37 69-24',c)+
+      P('M-137 25Q-79 16-33 25C-39 4-7-8 5 9C10-28 68-32 75 4Q93-8 101 13Q144 8 166 22C92 25 110 40 31 30L-14 40Z',grad(shade,'#9664c545'))+
+      P('M4 13Q4-17 42-14Q13-13 9 17M83 3Q96 1 98 14Q89 6 83 7',c)+
+      E(-115,33,74,2,c)+E(100,42,53,2,shade)+E(-84,41,28,1.6,c),x,y,k,r);
   }
   function ribbonSky(){
     return g(380,469,1,many(6,i=>{
@@ -630,10 +646,13 @@ const PictureBook=(()=>{
   }
   function sky(t,w,i,item){
     const [top,middle,base,light]=airLight[t],night=t===3;
-    const sunX=([1,4,8].includes(w)?i%2!==0:i%3===0)?140:681,sunY=night?116:roll(75,206),airy=night?'#957ad0':t===4?'#b4bedb':t===2?'#f5a8bd':'#ffe6c1';
+    const sunX=([1,4,8].includes(w)?i%2!==0:i%3===0)?140:681,sunY=night?116:roll(75,206),airy=night?'#957ad0':t===4?'#b4bedb':t===2?'#f5a8bd':'#ffd1ce';
     let art=R(0,0,800,600,0,grad(top,[middle,.4],[base,.73],base))+
       bloom(sunX,sunY,366,base,.75);
     if(night||t===2){
+      art+=g(0,0,1,P('M-14 170C169-204 407 311 813-20V-79H-14Z',grad('#7ff0fb03','#7ff0fb45','#ffe9b425'))+
+        P('M-10 103Q110-36 305 75T811-23V-49Q586 111 299 55T-10 62','#ffd2f524'));
+      art+=many(68,j=>C((j*193+w*17)%800,(j*j*5+i*19+j*9)%344,j%4*.43+.46,'#fffadaad'));
       art+=many(night?44:19,j=>{const x=roll(4,796),y=roll(0,307);return j%6===0?glint(x,y,rnd()*.6+.22,choose([cream,'#94edef',snow])):C(x,y,roll(1,2.7),light)});
     }
     if(night&&item!=='moon'){
@@ -641,7 +660,8 @@ const PictureBook=(()=>{
         P('M6-53A55 55 0 1 0 53 24Q-18 28 6-53','#fff2bb')+star(27,-19,.72,cream,12)+sparks(-53,42,.53));
     }else if(!night&&t!==4){
       art+=g(sunX,sunY,1,bloom(0,0,190,'#fff7b2',.78)+
-        many(13,j=>g(0,0,1,L('M0-71L0-'+(j%3===0?99:83),'#fffacd9a',4.6),j*27.69))+
+        many(18,j=>g(0,0,1,P('M0 0L-45-987H98Z','#fff9c918'),j*20))+
+        C(0,0,67,'none','#fff9c6ae',1.8)+C(0,0,86,'none','#fff9c67f',1.3)+
         C(0,0,59,grad('#fffde5','#fffbaa'))+L('M-42-9q6-28 37-33',snow,5));
     }
     if(item==='rainbow')art+=ribbonSky();
@@ -655,7 +675,10 @@ const PictureBook=(()=>{
       P('M-175 55Q-91 35-45-83Q-6-207 30-130Q110 16 213 47L0 160Z',grad(a[3],a[4]))+
       P('M-67-40Q-35-138-11-151Q-2-171 29-134Q70-60 89-50L43-69L41-55L1-109L-17-62L-34-77Z',a[3])+
       P('M-11-150Q-3-122-28-98L-6-107L-30-16L21-42L38 20L82 45L61-25L14-105Z','#77517d28'));
-    let art=isRidge?peak(128,290,1.41)+peak(397,333,1.09)+peak(698,352,1.72):'';
+    let art=isRidge?peak(128,290,1.41)+peak(397,333,1.09)+peak(698,352,1.72):
+      P('M0 255L45 227L78 269L153 321L234 244L271 288L301 270L409 351L494 282L544 302L641 201L699 264L722 238L805 275V400H0Z',grad(a[4],a[3]))+
+      P('M14 245L45 227L78 269L55 256L43 244L35 253L32 243M197 280L234 244L265 280L240 263L235 279L224 261M587 257L641 201L681 246L650 225L638 243L628 226L619 244L611 242',a[3]);
+    art+=many(40,j=>stamp('pines'+t,()=>P('M0 0L-15 4L-6-12L-11-9L-4-22L-7-21L0-42L7-21L4-22L10-10L6-13L15 0Z',a[5]),j*21,324+28*Math.sin(j/4),.45+(j*19%21)/34));
     const hill=(y,col,crest,k)=>g(0,y,k,
       P('M-10 48Q94-68 263-23T593-53Q712-103 820-72V276H-10Z',col)+
       L('M-10 48Q94-68 263-23T593-53Q712-103 820-72',crest,4),0,1);
@@ -707,8 +730,11 @@ const PictureBook=(()=>{
     return g(x,y,k,
       bloom(0,0,355,'#bbffb3')+
       E(0,0,242,257,ramp(['#ddff97','#5edda0','#008b8a','#074769'],'r'),'#13635b',15)+
+      many(4,j=>g(0,0,1,P('M-24-242C-202-181-277 46-113 173C-300 73-261-185-24-242Z',grad('#fffbc48c','#6affe145')),j*90))+
       E(0,0,247,261,'none','#a6ff9a',20)+
       E(0,0,252,268,'none','#fcffcf',4)+E(0,0,229,245,'none','#fff9ac',5)+
+      many(8,j=>g(0,0,1,P('M-78-260Q0-289 78-260Q0-279-78-260','#fffde8')+
+        glint(0,-269,.8,cream)+C(-72,-261,4,'#fffdda'),j*45))+
       many(16,j=>g(0,0,1,(j%2===0?glint(0,-282,.8,'#fff9c1'):leaf(0,-274,.85,38,'#13856c'))+C(43,-271,4,cream),j*22.5))+
       many(20,j=>g(0,0,1,j%2?sparks(0,-198,.62,j%3?cream:'#a9ffad'):L('M-14-207Q22-218 66-196','#baff925b',8),j*18)),
       -12);
@@ -873,8 +899,11 @@ const PictureBook=(()=>{
   }
   function waves(t,level=342){
     const c=[['#6ce0e5','#219cc6','#235a92'],['#ffcd85','#6cbab8','#367ca8'],['#fdb28d','#b179ac','#424283'],['#9782d8','#32567f','#142853'],['#92c4d5','#4579a7','#20365d']][t];
-    return R(0,level,800,606-level,0,grad(...c))+
+    return many(4,j=>g(251*j,level,.86,P('M-128 8Q-92-31-41-14Q1-81 41-35Q71-43 118 4Z',grad(airLight[t][4],c[0])),0,.67))+
+      R(0,level,800,606-level,0,grad(...c))+
       L('M0 '+level+'h800',airLight[t][3],4)+
+      bloom(t%2?184:620,level,143,cream,.5,177)+
+      many(22,j=>E((t%2?184:620)+42*Math.sin(74*j),level+j*6,7+(j*17)%47,1.7,'#fffcd594'))+
       many(49,j=>g(roll(0,796),roll(level+6,599),roll(24,128)/100,
         j%9===0?glint(0,0,.64,snow):L('M-18 0Q-4 4 25-2',j%3===0?c[2]+'66':cream+'84',j%5===0?5:3),roll(-5,5)));
   }
@@ -893,9 +922,11 @@ const PictureBook=(()=>{
     let art=hills(t,true)+
       P('M-4 218L78 191L281 245L375 209L527 218L647 186L815 188V473H-9Z',diag(a[8],a[9]))+
       many(7,j=>evergreen(22+j*129,[217,229,259,227,234,201,204][j],roll(47,103)/100,t))+
+      many(21,j=>g(j*43,249+22*Math.sin(j),1,P('M0-19L-20 108L3 127L31 17Z',grad(a[7]+'70',a[8]+'06')),j%3*7-7))+
       L('M-8 213L75 196L281 241L375 214L527 214L647 187L822 192',a[6],14);
     const fall=(x,y,k)=>g(x,y,k,
       P('M-94 203Q-42 130-65 24Q-62-12-47 4Q-4 10 66-4Q86 34 85 85Q109 193 141 249L-102 235Z',grad(bright,water,'#3c7ed5',bright))+
+      many(9,j=>g(-56+13*j,4+(j*29)%30,.52,P('M0 0Q41 52 16 293Q31 94 0 0','#fffde491'),9-j*2))+
       L('M-42 8Q-15 33-37 159M22 8Q19 70 55 193M48 20Q61 97 64 144',bright,7)+
       many(7,j=>E(j*40-104,roll(201,226),roll(23,43),roll(17,41),bright)),0,1.05);
     const x=([4,8].includes(w)?232:528);
@@ -966,7 +997,9 @@ const PictureBook=(()=>{
   function woodDeck(y,night=false){
     const dark=night?'#4f2e50':'#813e47';
     let art=R(0,y,800,612-y,0,grad(night?'#986071':'#ffb464',night?'#592e4e':'#bf6848'))+
-      L('M-3 '+y+'h808',dark,6);
+      L('M-3 '+y+'h808',dark,6)+
+      many(7,j=>g(j*121,y,1,P('M9 5Q41 47 16 148Q36 48 9 5M63 15Q105 64 79 99Q62 116 84 179Q51 113 71 96Q94 68 63 15','#ffdc957d')+
+        L('M-1 5H119M29 5Q60 69 36 127','#fff1a57c',2.4),(3-j)*7));
     art+=many(7,j=>g(121*j,y,1,
       L('M0 0L'+(j-3)*34+' 210M8 3L'+((j-3)*34+8)+' 210',dark+'a3',3.2)+
       C(19,14,4,dark)+C(79,15,4,dark)))+
@@ -1133,6 +1166,7 @@ const PictureBook=(()=>{
     const night=t===3||t===4,hot=item==='tea'||item==='pillows'||item==='lantern';
     const wood=night?'#4d315a':'#ae5250',shadow=night?'#321f45':'#793748';
     let art=R(0,0,800,600,0,grad(...(night?['#221d47','#594069','#873753']:['#7f3946','#f6a05a','#ed7c52'])))+
+      many(11,j=>many(5,h=>g(38+j*76,38+74*h,1,P('M0-26Q4-3 19 0Q4 4 0 26Q-4 3-19 0Q-4-4 0-26',hot?'#ffcd762c':'#ffc17b20')+C(0,0,4,'#ffe9924e'))))+
       many(12,j=>L('M'+(j*76)+' 0V430',shadow+'80',3.8)+L('M'+(j*76+7)+' 0V430',peach+'68',2.2))+
       L('M0 380H800',shadow,29)+L('M0 370H800','#f5874b',6.6)+
       pair(j=>g(j<0?0:800,0,-j,P('M0-14L332-5Q66 40 77 412H-14Z',wood,shadow,8)+
@@ -1185,6 +1219,8 @@ const PictureBook=(()=>{
       (steam||cold?many(4,j=>clouds(-97+j*122,-250-j*28,.44+j*.1,'#fff7e2','#f8bbc9',roll(-12,10))):'')+
       R(239,-146,331,211,12,grad('#eb8a48','#b24b53'),steel,5)+
       R(218,-166,380,34,11,jade,steel,4)+
+      L('M237-157H580M245-128H582',cream,3)+
+      many(13,j=>C(252+24*j,-141,3.4,pin,steel,1.2))+
       many(3,j=>g(304+81*j,-68,1,R(-31,-49,66,79,9,'#698cbc',steel,5)+
         R(-25,-43,54,67,6,grad('#fffbc9','#ffb74e'))+L('M1-39V20M-25-10H29',steel,4)))+
       L('M246 4H583M261 25H570',pin,6)+
@@ -1442,9 +1478,9 @@ const PictureBook=(()=>{
     art+=hills(t);
     if(spot==='inn'){
       const inn={
-        101:[527,215,1.42,3],102:[394,249,1.01,-4],106:[407,171,.72,2],
-        110:[259,214,1.36,-4],112:[431,242,1.18,7],116:[567,237,1.1,3],
-        615:[562,222,1.21,-4],712:[518,149,1.85,-4],817:[411,269,1.03,0]
+        101:[506,238,1.15,3],102:[394,249,1.01,-4],106:[407,171,.72,2],
+        110:[259,236,1.12,-4],112:[431,242,1.18,7],116:[536,239,1.08,3],
+        615:[562,222,1.21,-4],712:[490,210,1.25,-4],817:[411,269,1.03,0]
       }[s];
       art+=meadow(t,item)+E(inn[0],inn[1]+inn[2]*191,inn[2]*179,inn[2]*26,'#391e593e')+
         slipperInn(...inn,t>2);
@@ -1537,6 +1573,8 @@ const PictureBook=(()=>{
     return art;
   }
   function actor(who,pose,item){
+    eyeColor=({B:['#8056c6','#47fff0'],M:['#2566c8','#6ff6fc'],V:['#b55836','#ffde57'],
+      T:['#008e92','#b7ff93'],Z:['#7536bf','#feadff'],L:['#994252','#ffc658'],D:['#185fae','#46f9b9']})[who];
     if(pose==='watch')return watching(who);
     if(who==='A'||who==='N')return pony(who==='N',pose);
     if(who==='B')return panda(pose);
@@ -1555,7 +1593,8 @@ const PictureBook=(()=>{
       const body=actor(who,pose,prop);
       if(pose!=='fly'&&spot!=='sky'&&prop!=='boat'&&prop!=='nest'){
         const z=Math.abs(k);
-        art+=E(x,Math.min(548,y+z*(pose==='rest'?1.06:1.24)),z*.89,z*.12,'#29184d36');
+        const floor=Math.min(548,y+z*(pose==='rest'?1.06:1.24));
+        art+=bloom(x,floor,z*1.16,'#271751',.41,z*.22)+E(x,floor,z*.71,z*.081,'#28155223');
       }
       art+=g(x,y,Math.abs(k)/100,k<0?flip(body):body,r);
     });
@@ -1664,10 +1703,37 @@ const PictureBook=(()=>{
     }
     return art;
   }
+  // Last depth plane. Keep the middle clear for hands, props and smaller figures.
+  function margin({spot,time:t},s){
+    const c=airLight[t],land=['valley','academy','garden','forest','orchard','inn','tree','rail'].includes(spot);
+    const sea=['sea','harbor','falls'].includes(spot);
+    const sky=spot==='sky'||spot==='ridge';
+    const blossoms=[t===3?'#ae9aff':'#ff5169',snow,'#ffa52c','#8b79ef'];
+    let art='';
+    if(land)art+=pair(i=>g(i<0?0:800,600,-i,
+      many(18,j=>leaf(13*j,-28+3*j,roll(58,126)/100,roll(-99,4),j%2?c[8]:c[9],c[6]))+
+      many(8,j=>flower(9+25*j+roll(-12,10),Math.min(1,-69+10*j)+roll(-18,10),roll(36,89)/100,j*31,blossoms[(s+j+(i+1))%4])),0,1));
+    if(sea)art+=many(14,j=>g(j%2?roll(0,120):roll(687,800),roll(490,605),roll(26,88)/100,
+      C(0,0,13,'#c7ffff44','#fff7ccaa',2.1)+L('M-9-3Q-7-9-2-9',snow,2.6)+C(6,7,2,cream)));
+    if(sky)art+=pair(i=>g(i<0?0:800,600,-i,
+      P('M0-61Q55-88 86-42Q141-54 174-18Q205-30 252 6H0Z',grad(c[3],c[4]))+
+      P('M0-61Q57-87 86-42Q45-62 31-29Q23-50 0-44',c[3]),0,1));
+    // Motes pick up the hue of the closest light source.
+    return art+many(14,j=>{
+      const x=j%2?roll(8,145):roll(660,794),y=roll(12,586),k=roll(19,80)/100;
+      return j%3===1?C(x,y,3*k,cream):stamp('firefly',()=>bloom(0,0,27,'#fff8a0',.68)+glint(0,0,.98,snow,12)+C(10,-9,2,cream),x,y,k);
+    });
+  }
   function scene(board,w,i,small){
     const s=w*100+i;
     reset((w+1)*137+i*73);
-    const art=set(board,w,i,s)+scenery(board,w,i,s)+castLayer(board)+foreground(board,w,i,s);
+    if(s===0){
+      const cover=UnicornArt.plates(true);
+      defs.set('cover',['cover',cover.defs]);
+      return page(cover.head,small);
+    }
+    const art=set(board,w,i,s)+scenery(board,w,i,s)+bloom(i%2?713:83,45,282,airLight[board.time][3],.29)+
+      castLayer(board)+foreground(board,w,i,s)+margin(board,s);
     return page(art,small);
   }
   return {scene};

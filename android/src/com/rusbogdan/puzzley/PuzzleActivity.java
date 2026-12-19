@@ -217,6 +217,16 @@ public final class PuzzleActivity extends Activity {
         else super.onBackPressed();
     }
 
+    @Override protected void onPause() {
+        if (web != null) web.onPause();
+        super.onPause();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (web != null) web.onResume();
+    }
+
     @Override protected void onDestroy() {
         complete(null);
         clearCapture(true);

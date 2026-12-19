@@ -1,0 +1,5 @@
+downloads/*.html text eol=lf
+downloads/SHA256SUMS text eol=lf
+downloads/*.apk binary
+downloads/*.zip binary
+android/*.sh text eol=lf

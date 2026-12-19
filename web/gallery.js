@@ -24,19 +24,19 @@ hello|First hello|Primul salut|valley1|motes|Ag,224,381,99,5 Nv,579,377,-103,-6
 comet|The comet|Cometa|sky3|comet|Nl,229,430,102,-8
 bridge|Golden path|Drum de aur|falls2|bridge|Ap,287,374,88,6 Bc,598,373,-80,-10
 puddle|Puddle jump|Stropi|falls0|spray|Ns,429,273,-138,-8
-daisy|Sun daisy|Margareta|garden1|flowers|Ak,307,323,126,5 Mg,648,413,-62,-6
+daisy|Sun daisy|Margareta|garden1|flowers|Ak,284,318,117,6 Mg,648,413,-62,-6
 cloud|Cloud nap|Somn pufos|sky2|pillows|Ar,237,326,108,-3 Nr,567,359,-93,4
 spiral|Sky dance|Dans pe cer|sky4|stream|Nd,528,287,-103,-16 Df,182,193,78,-16
 apple|Apple race|La întrecere|orchard0|apples|As,509,292,127,-9 Rs,133,381,81,-3
 lake|Mirror lake|Lacul oglinzii|sea2|waves|Nt,491,319,-101,1 Mv,202,373,90,-7
-horn|Glow|Licărire|ridge4|glow|Al,388,416,179,-8
+horn|Glow|Licărire|ridge4|glow|Al,389,360,151,-7
 garden|Tiny guest|Un musafir|forest0|butterflies|Av,327,398,97,-2 Ct,653,435,-70,-9
 stars|Star map|Harta stelară|sky3|stars|Nb,608,373,-89,8 Lb,217,373,104,-4
-breeze|Wind race|Cu vântul|ridge1|breeze|Af,523,177,-83,9 Nf,269,397,101,-9
+breeze|Wind race|Cu vântul|ridge1|breeze|Af,548,184,-75,5 Nf,269,397,101,-9
 keyhole|Open sky|Poarta cerului|valley4|portal|Bg,260,363,78,-5 Ap,579,381,-91,3
 festival|Light parade|Parada|garden2|flags|Ac,187,361,72,-6 Bc,393,338,104,0 Nc,625,371,-72,5
 goodnight|Good night|Noapte bună|sky3|moon|Nr,486,300,-138,-6`,
-`bambus|Bambus|Bambus|valley1|portal|Bg,409,326,146,-5
+`bambus|Bambus|Bambus|valley1|portal|Bg,412,321,143,-8
 felt|Felt slippers|Papuci moi|inn0|feet|Bv,173,414,94,6
 wake|Rise and shine|Bună ziua|inn1|sun|Cs,604,409,-92,5 Mg,186,439,64,-4
 hall|Room of keys|Cheițe|keys2|goldkey|Bl,261,380,116,-8
@@ -95,7 +95,7 @@ sima|Sima’s scarf|Fularul Simei|town1|flags|Cs,451,295,142,-6
 azura|Azura|Azura|sea0|waves|Zd,396,299,150,-10
 coal|Tăciune|Tăciune|town3|moon|Tl,458,339,-151,3
 kite|Fish kite|Zmeul-pește|sky0|fish|Zp,190,418,89,-1 Tp,616,419,-82,4
-whiskers|Whiskers|Mustăți|harbor1|breeze|Cv,362,396,207,-3
+whiskers|Whiskers|Mustăți|harbor1|breeze|Cv,384,344,163,-3
 leap|Flying kitten|Pisoi în zbor|ridge2|comet|Zf,357,267,125,-14
 friend|Little dragon|Dragonul|sky1|rainbow|Dg,429,309,-142,-3
 perch|Roof patrol|Pe acoperiș|town2|birds|Tw,201,446,133,-2 Cg,577,330,-103,8
@@ -144,7 +144,7 @@ sweep|Autumn|Toamnă|forest2|leaves|Rp,557,341,-119,3
 arrival|One more box|Încă o cutie|inn2|parcel|Rw,157,428,117,-2
 jam|Sweet picnic|Dulceață|garden0|tea|Rt,213,363,114,5 Zt,608,340,-112,2
 night|The last light|Ultima lumină|orchard3|lantern|Rr,413,369,137,-6`,
-`engine|The engine|Locomotiva|rail0|steam|Sw,131,428,119,1
+`engine|The engine|Locomotiva|rail0|steam|Sw,132,419,104,-4
 flock|Woolly delay|Turma|rail1|flowers|Hs,170,425,71,-6 Ht,396,352,113,1 Hg,627,433,-68,4
 ticket|Tickets please|Biletele|hall1|tickets|Mv,343,319,151,4
 trouble|A loose wheel|Roata|rail2|wheel|Sk,205,345,118,-4
@@ -160,7 +160,7 @@ boots|Warm feet|Papucei|inn0|feet|Ht,160,416,98,-2
 rain|Rainy tracks|Pe ploaie|rail4|rain|Np,208,356,80,-4
 lift|Helping hand|Ajutor|rail0|wheel|Bp,193,374,88,-5
 dream|Quiet coach|Vagon de vis|hall3|pillows|Hr,248,325,126,-6 Cr,525,361,-97,5
-arrival|Station lights|Gara|rail3|flags|Sw,103,483,105,-9 Mg,324,441,-63,6
+arrival|Station lights|Gara|rail3|flags|Sw,118,447,95,-6 Mg,324,441,-63,6
 snow|Snow express|Prin zăpadă|rail3|snow|Hc,168,383,105,6`,
 `night|Night voyage|Călătorie|sea3|boat|Lv,282,296,94,-4 Mg,512,308,-86,8
 spark|Light keeper|Paznicul|sky4|stream|Nf,366,286,136,-13
@@ -194,5 +194,10 @@ home|Sweet dreams|Vise plăcute|inn3|motes|Br,162,414,87,3 Mr,656,442,-70,8`
   function draw(w,i,small=false){
     return PictureBook.scene(boards[w][i],w,i,small);
   }
-  return {worlds,id,draw,label};
+  // A store package is baked from this exact catalogue at build time.
+  const packed=typeof document!=='undefined'&&document.documentElement.hasAttribute('data-baked');
+  function source(w,i,small=false){
+    return packed?'art/'+id(w,i)+(small?'-small':'')+'.webp':draw(w,i,small);
+  }
+  return {worlds,id,draw,label,source,packed};
 })();

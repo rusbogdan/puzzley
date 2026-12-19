@@ -18,7 +18,7 @@ if not marks:
 
 css = (web / "style.css").read_text(encoding="utf-8")
 font = b64encode((web / "nunito.woff").read_bytes()).decode("ascii")
-license_text = (web / "OFL.txt").read_text(encoding="utf-8")
+license_text = re.sub(r"[ \t]+$", "", (web / "OFL.txt").read_text(encoding="utf-8"), flags=re.M)
 if re.search(r"</script", license_text, re.I):
     raise ValueError("Unexpected token in the embedded font license")
 css = css.replace("url(nunito.woff)", f"url(data:font/woff;base64,{font})")
@@ -36,11 +36,11 @@ def bundle(match):
     scripts.append(f"<script>\n{source}\n</script>")
     return ""
 
-html = re.sub(r'<script defer src="([a-z0-9-]+\.js)"></script>', bundle, html)
-if len(scripts) != 5 or html.count("</body>") != 1:
-    raise ValueError("Expected five classic scripts and one body")
+html = re.sub(r'  <script defer src="([a-z0-9-]+\.js)"></script>\n', bundle, html)
+if len(scripts) != 6 or html.count("</body>") != 1:
+    raise ValueError("Expected six classic scripts and one body")
 html = html.replace("</body>", "\n".join(scripts) + "\n</body>")
 html = html.replace("</body>", f'<script type="text/plain" id="font-license">\n{license_text}\n</script>\n</body>')
 args.output.parent.mkdir(parents=True, exist_ok=True)
-args.output.write_text(html, encoding="utf-8")
+args.output.write_text(html, encoding="utf-8", newline="\n")
 print(args.output)

@@ -1,0 +1,14 @@
+{
+  "name": "puzzley",
+  "private": true,
+  "version": "0.5.0",
+  "scripts": {
+    "build:store": "node scripts/pack-store.cjs",
+    "test": "node tests/browser.cjs && node tests/v2.cjs && node tests/v3.cjs && node tests/v4.cjs",
+    "test:store": "node tests/store.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "sharp": "0.35.6"
+  }
+}

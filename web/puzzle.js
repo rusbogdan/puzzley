@@ -112,13 +112,12 @@ const Puzzle = (() => {
         if(alpha>127) mask.push((py+H/2)/2*stride+(px+W/2)/2);
       }
       a.mask=Int32Array.from(mask); a.bounds={l,r,t,b};
-      // Retain original SVG artwork at usable display resolution. Cap the
-      // reusable sprite cache at 2x; never allocate a new bitmap per drag.
-      a.scale=source.master&&Math.min(innerWidth/W,innerHeight/H)*(devicePixelRatio||1)>1 ? 2 : 1;
-      a.sprite=canvas((r-l+4)*a.scale,(b-t+4)*a.scale);
+      // Cut every piece from the same bitmap, even at tablet density.
+      a.scale=source.resolution||1;
+      a.sprite=canvas(Math.ceil((r-l+4)*a.scale),Math.ceil((b-t+4)*a.scale));
       const s=a.sprite.getContext('2d');
       s.scale(a.scale,a.scale);s.translate(2-l,2-t);
-      s.save(); s.clip(a.path,'evenodd'); s.drawImage(source.master||source,0,0,W,H); s.restore();
+      s.save(); s.clip(a.path,'evenodd'); s.drawImage(source.bitmap||source,0,0,W,H); s.restore();
       s.strokeStyle='#ffffffb0'; s.lineWidth=2; s.stroke(a.path);
     }
     return list;
