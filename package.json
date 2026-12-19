@@ -1,9 +1,10 @@
 {
   "name": "puzzley",
   "private": true,
-  "version": "0.5.1",
+  "version": "0.5.2",
   "scripts": {
     "build:store": "node scripts/pack-store.cjs",
+    "test:layout": "node tests/layout.cjs",
     "test": "node tests/browser.cjs && node tests/v2.cjs && node tests/v3.cjs && node tests/v4.cjs",
     "test:store": "node tests/store.cjs"
   },

@@ -100,7 +100,7 @@ async function test(type) {
       await tap('#playingOptions');
       await tap('#options .primary.close');
       await page.setViewportSize({ width: height, height: width });
-      await page.waitForFunction(() => board.clientWidth === innerWidth);
+      await page.waitForFunction(() => camera.w === board.getBoundingClientRect().width && camera.h === board.getBoundingClientRect().height);
       await tap('#hint');
       assert(await page.evaluate(() => game.tray.length <= 98));
       await tap('#leave');

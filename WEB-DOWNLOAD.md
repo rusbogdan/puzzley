@@ -1,10 +1,10 @@
 # Play Puzzley in a browser
 
-## Phone downloads for 0.5.1
+## Phone downloads for 0.5.2
 
-1. [Download the zipped web game](https://github.com/rusbogdan/puzzley/raw/refs/heads/main/downloads/puzzley-v0.5.1-web.zip). In Files or Downloads, extract the archive and open `puzzley-v0.5.1-web.html` in your browser. The nine storybooks and music are included. Tap a control to start the music.
-2. If the phone previews the HTML as text or blocks scripts, use the local-network instructions below. The [single HTML file](https://raw.githubusercontent.com/rusbogdan/puzzley/main/downloads/puzzley-v0.5.1-web.html) also works when saved locally and opened in a compatible desktop browser.
-3. On Android, [download the preview APK](https://github.com/rusbogdan/puzzley/raw/refs/heads/main/downloads/puzzley-v0.5.1-debug.apk) to test the optimized offline gallery, camera and photo picker. Open **Puzzley Preview**. Your existing Puzzley installation and its progress stay separate. The browser build additionally supports importing an online image.
+1. [Download the zipped web game](https://github.com/rusbogdan/puzzley/raw/refs/heads/main/downloads/puzzley-v0.5.2-web.zip). In Files or Downloads, extract the archive and open `puzzley-v0.5.2-web.html` in your browser. The nine storybooks and music are included. Tap a control to start the music.
+2. If the phone previews the HTML as text or blocks scripts, use the local-network instructions below. The [single HTML file](https://raw.githubusercontent.com/rusbogdan/puzzley/main/downloads/puzzley-v0.5.2-web.html) also works when saved locally and opened in a compatible desktop browser.
+3. On Android, [download the preview APK](https://github.com/rusbogdan/puzzley/raw/refs/heads/main/downloads/puzzley-v0.5.2-debug.apk) to test the optimized offline gallery, camera and photo picker. Open **Puzzley Preview**. Your existing Puzzley installation and its progress stay separate. The browser build additionally supports importing an online image.
 
 ## Run locally
 

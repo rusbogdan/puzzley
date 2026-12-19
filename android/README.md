@@ -1,8 +1,8 @@
 # Puzzley Android debug build
 
-## Downloadable 0.5.1 preview
+## Downloadable 0.5.2 preview
 
-The [phone APK](../downloads/puzzley-v0.5.1-debug.apk) uses the offline store assets. Its test certificate differs from the original 0.4.0 APK, so it uses `com.rusbogdan.puzzley.preview` and the label **Puzzley Preview**. This keeps the original installation and progress intact. To reproduce it, follow the Google Play candidate setup below, run `npm run build:store`, then `python android/build-store.py --preview`. The output is `out/puzzley-preview.apk`. Keep the local test keystore in the ignored out directory for future preview upgrades.
+The [phone APK](../downloads/puzzley-v0.5.2-debug.apk) uses the offline store assets. Its test certificate differs from the original 0.4.0 APK, so it uses `com.rusbogdan.puzzley.preview` and the label **Puzzley Preview**. This keeps the original installation and progress intact. To reproduce it, follow the Google Play candidate setup below, run `npm run build:store`, then `python android/build-store.py --preview`. The output is `out/puzzley-preview.apk`. Keep the local test keystore in the ignored out directory for future preview upgrades.
 
 ## Network-enabled developer build
 

@@ -446,23 +446,24 @@ function fit(){
   camera.x=(l+r)/2;camera.y=(t+b)/2;
   camera.k=Math.min(camera.w/(r-l),camera.h/(b-t))*.89;draw();
 }
-function resize(reset=false){
+function resize(){
   if(!game||$('game').hidden) return;
-  const c=camera,prev=c.k/c.base;
-  c.w=board.clientWidth;c.h=board.clientHeight;
+  const c=camera;
+  const bounds=board.getBoundingClientRect();
+  c.w=bounds.width;c.h=bounds.height;
   if(!c.w||!c.h) return;
   c.dpr=Math.min(window.devicePixelRatio||1,economy?1.5:2);
   board.width=Math.round(c.w*c.dpr);board.height=Math.round(c.h*c.dpr);
   c.base=.89*Math.min(c.w/game.W,c.h/game.H);
-  c.k=c.base*prev;
-  if(reset||won) fit(); else {constrain();draw();}
+  // A new viewport must include loose groups too, even after manual zoom.
+  fit();
 }
 let pendingPaint=0;
 function draw(){
   if(pendingPaint){cancelAnimationFrame(pendingPaint);pendingPaint=0;}
   if(!game) return;
   const {w,h,k,dpr}=camera;
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  ctx.setTransform(board.width/w,0,0,board.height/h,0,0);ctx.clearRect(0,0,w,h);
   ctx.translate(w/2-camera.x*k,h/2-camera.y*k);ctx.scale(k,k);
   ctx.save();
   ctx.fillStyle='#fffef9';ctx.fillRect(-6/k,-6/k,game.W+12/k,game.H+12/k);
@@ -692,7 +693,12 @@ board.onkeydown=e=>{
 };
 board.onblur=()=>{if(keys){keys=null;draw();}};
 window.addEventListener('blur',()=>cancelGesture());
-new ResizeObserver(()=>{if(game){cancelGesture();resize();updateButtons();}}).observe(board);
+function refit(){
+  if(!game||$('game').hidden)return;
+  cancelGesture();resize();updateButtons();
+}
+new ResizeObserver(refit).observe(board);
+window.addEventListener('resize',refit);
 
 async function start(){
   if(starting) return;
@@ -709,7 +715,7 @@ async function start(){
     won=false;keys=gesture=selection=null;
     $('thumb').src=$('peekImage').src=src;
     $('home').hidden=true;$('game').hidden=false;
-    tray.scrollLeft=0;resize(true);renderTray();tip(t('drag'));audioUI();beginClock();
+    tray.scrollLeft=0;resize();renderTray();tip(t('drag'));audioUI();beginClock();
   } catch(error) {
     console.error(error);Sound.play(false);openPhoto();$('message').textContent=t('badPhoto');
   } finally {document.querySelector('.lobby').inert=false;starting=false;$('play').disabled=false;}
