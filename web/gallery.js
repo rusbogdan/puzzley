@@ -1,4 +1,4 @@
-// Povestara: nine illustrated storybooks. Original characters drawn in SVG.
+// Alidomia: nine illustrated storybooks. Original characters drawn in SVG.
 // Every storyboard row supplies its own staging. Never use translated titles
 // or shelf position as save keys: the two permanent slugs identify each picture.
 const Gallery=(()=>{

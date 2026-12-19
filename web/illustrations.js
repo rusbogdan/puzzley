@@ -1,4 +1,4 @@
-// Povestara • paper theatre
+// Alidomia • paper theatre
 // Paths are in illustration coordinates, not game coordinates. Each drawing
 // is a standalone SVG: a tiny brush kit, a cast, and the set for this page.
 // Repeated marks are references local to the picture; only used paints ship.

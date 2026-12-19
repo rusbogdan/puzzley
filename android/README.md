@@ -1,8 +1,8 @@
 # Puzzley Android debug build
 
-## Downloadable 0.5.0 preview
+## Downloadable 0.5.1 preview
 
-The [phone APK](../downloads/puzzley-v0.5.0-debug.apk) uses the offline store assets. Its test certificate differs from the previous downloadable APK, so it uses `com.rusbogdan.puzzley.preview` and the label **Puzzley Preview**. This keeps the original installation and progress intact. To reproduce it, follow the Google Play candidate setup below, run `npm run build:store`, then `python android/build-store.py --preview`. The output is `out/puzzley-preview.apk`. Keep the local test keystore in the ignored out directory for future preview upgrades.
+The [phone APK](../downloads/puzzley-v0.5.1-debug.apk) uses the offline store assets. Its test certificate differs from the original 0.4.0 APK, so it uses `com.rusbogdan.puzzley.preview` and the label **Puzzley Preview**. This keeps the original installation and progress intact. To reproduce it, follow the Google Play candidate setup below, run `npm run build:store`, then `python android/build-store.py --preview`. The output is `out/puzzley-preview.apk`. Keep the local test keystore in the ignored out directory for future preview upgrades.
 
 ## Network-enabled developer build
 
@@ -45,3 +45,7 @@ bash android/build-play-bundle.sh
 This produces a validated **unsigned** `out/puzzley-play-unsigned.aab`. The app uses the same gallery and game logic as the debug build but disables external URLs, omits Internet permission, and bundles its privacy policy. The authorized publisher signs the AAB with its Play upload certificate, not the debug key, before uploading. See [release preparation](../store/README.md).
 
 On Windows with the same environment variables set in PowerShell, use `npm.cmd ci`, `npx.cmd playwright install chromium`, `npm.cmd run build:store` and `python android/build-store.py`. The store uses the pre-baked local WebP gallery. See the [mobile release report](../store/RELEASE.md).
+
+## Signing on Windows
+
+After building the offline bundle, run `pwsh -File android/sign-upload.ps1` from the repository root to sign and verify `out/Puzzley-Play.aab`. The command reuses the publisher's upload key on this Windows profile. Only use `-CreateKey` for the first initialization of a new upload identity. Never regenerate it for routine updates. Back up the key separately as described in the [Play walkthrough](../store/PLAY-GUIDE.md). Never commit a keystore, password or signed bundle.

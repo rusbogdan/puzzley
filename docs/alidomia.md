@@ -1,6 +1,6 @@
-# Povestara
+# Alidomia
 
-Working name for the shared story universe. **Puzzley** is the jigsaw game set in it. The universe name can appear as a small series label, not as a replacement for the game title.
+**Alidomia** is a chain of storybook worlds above a sea of clouds. Each dawn, Aru paints a trail of light between the islands. At dusk, Nox takes over with a ribbon of starlight. **Puzzley** is the jigsaw game set in Alidomia.
 
 **Premise:** A pandacorn can open doors between storybook worlds. On the other side, somebody usually needs a friend with a practical idea. Magic can help, but no one character has to fix everything alone.
 

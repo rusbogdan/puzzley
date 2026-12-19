@@ -46,7 +46,14 @@ async function test(type) {
         await Promise.all([...document.querySelectorAll('#pictures img')].map((img) => img.decode()));
       });
       assert(await page.evaluate(() => Gallery.packed && storeMode && typeof PictureBook === 'undefined'));
-      await tap('#language');
+      for (const language of ['en', 'ro']) {
+        if (language === 'ro') await tap('#language');
+        const imprint = page.locator('#home h1 small');
+        assert.equal(await imprint.textContent(), 'Alidomia');
+        const box = await imprint.boundingBox();
+        const books = await page.locator('#books').boundingBox();
+        assert(box && box.height >= 9 && box.y + box.height <= books.y && box.x >= 0 && box.x + box.width <= width);
+      }
       await tap('#books');
       await tap('#collections button');
       await tap('#later');

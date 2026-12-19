@@ -1,6 +1,6 @@
 # Play Puzzley
 
-**Puzzley** is a puzzle game set in **Povestara**. Meet Aru and Nox, chase a walking inn in felt slippers, follow Mac to school and join Bambus, Steve, Leia and their friends on the Cloud Express. Nine illustrated books contain 162 individually staged scenes, all drawn locally as vector art.
+**Puzzley** is a puzzle game set in **Alidomia**. Meet Aru and Nox, chase a walking inn in felt slippers, follow Mac to school and join Bambus, Steve, Leia and their friends on the Cloud Express. Nine illustrated books contain 162 individually staged scenes, all drawn locally as vector art.
 
 Open `index.html` in a recent browser. The artwork, scripts, typeface and synthesized music are all local. No build step, service worker, remote library, analytics, account or backend. Keep the files together, including [Nunito’s SIL Open Font License](OFL.txt). The included WOFF is a Latin/Romanian subset of Nunito Bold.
 

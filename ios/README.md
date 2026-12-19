@@ -16,7 +16,7 @@ Open `ios/Puzzley.xcodeproj`, choose the Puzzley scheme and run on an iPhone sim
 
 ## Archive
 
-1. Confirm the publisher owns the proposed bundle ID `com.rusbogdan.puzzley`. Select the correct team under Signing & Capabilities. The prepared marketing version is 0.5.0 and build number is 5. Confirm availability or increment before archiving.
+1. Confirm the publisher owns the proposed bundle ID `com.rusbogdan.puzzley`. Select the correct team under Signing & Capabilities. The prepared marketing version is 0.5.1 and build number is 6. Confirm availability or increment before archiving.
 2. Review the camera and library purpose strings in English and Romanian. Review the privacy manifest against the final archive and any changes. Verify app privacy, content ratings and audience declarations in App Store Connect. Decide separately whether to use the Kids category and review parental gates and media access for that choice.
 3. Choose a generic iOS device and Product → Archive. Inspect the Organizer privacy report, validate, then distribute to TestFlight after publisher approval. Test the exact build and replace preview images with native screenshots.
 4. Use the reviewed support and privacy URLs and the listing drafts. Complete publisher agreements and any regional declarations before submission.

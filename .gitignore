@@ -3,3 +3,10 @@
 
 **/xcuserdata/
 *.xcuserstate
+
+# Keep upload keys and local signing material out of all commits.
+*.jks
+*.p12
+*.keystore
+*.dpapi
+*.aab

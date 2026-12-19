@@ -49,7 +49,7 @@ def pack():
                     z.write(path, path.relative_to(ROOT))
     kit = OUT / "Puzzley-store-kit.zip"
     with ZipFile(kit, "w", ZIP_DEFLATED) as z:
-        for name in ("README.md", "RELEASE.md", "media/icon-512.png", "media/feature-1024x500.png"):
+        for name in ("README.md", "RELEASE.md", "PLAY-GUIDE.md", "listings.json", "media/01-gallery.jpg", "media/02-playing.jpg", "media/icon-512.png", "media/feature-1024x500.png"):
             z.write(STORE / name, "store/" + name)
         z.write(IOS / "README.md", "ios/README.md")
         z.write(ROOT / "android/README.md", "android/README.md")

@@ -61,6 +61,7 @@ const tray=$('tray');
 // position or translation. Scores are personal, normalized by the selected pace.
 // We never persist a child's age, name, timer history, photos, or URLs.
 const Progress=(()=>{
+  // Preserve scores from before the Alidomia rename. This is a persistent storage key.
   const prefix='puzzley:povestara:1:';
   const fallback=new Map();
   let temporary=false;

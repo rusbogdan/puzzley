@@ -1,10 +1,12 @@
 # Puzzley
 
-## Test 0.5.0 on your phone
+## Test 0.5.1 on your phone
 
-- [Download Puzzley Preview for Android](https://github.com/rusbogdan/puzzley/raw/refs/heads/main/downloads/puzzley-v0.5.0-debug.apk) (36 MiB). It runs offline and installs alongside Puzzley 0.4.0. Each app keeps its own progress.
-- [Download the browser game as a ZIP](https://github.com/rusbogdan/puzzley/raw/refs/heads/main/downloads/puzzley-v0.5.0-web.zip) and extract the HTML file. Open it in a browser that runs local JavaScript. You can also [save the single HTML file](https://raw.githubusercontent.com/rusbogdan/puzzley/main/downloads/puzzley-v0.5.0-web.html) directly.
+- [Download Puzzley Preview for Android](https://github.com/rusbogdan/puzzley/raw/refs/heads/main/downloads/puzzley-v0.5.1-debug.apk) (36 MiB). It runs offline and installs alongside Puzzley 0.4.0. Each app keeps its own progress.
+- [Download the browser game as a ZIP](https://github.com/rusbogdan/puzzley/raw/refs/heads/main/downloads/puzzley-v0.5.1-web.zip) and extract the HTML file. Open it in a browser that runs local JavaScript. You can also [save the single HTML file](https://raw.githubusercontent.com/rusbogdan/puzzley/main/downloads/puzzley-v0.5.1-web.html) directly.
 - [Phone testing guide](WEB-DOWNLOAD.md) · [SHA-256 checksums](downloads/SHA256SUMS)
+
+[Support](https://rusbogdan.github.io/puzzley/support.html) · [Store privacy policy](https://rusbogdan.github.io/puzzley/privacy.html) · [Play Console walkthrough](store/PLAY-GUIDE.md)
 
 ## Run from source
 
@@ -16,13 +18,12 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 
 Open <http://127.0.0.1:8080/>. No npm install, sign-in or image upload is needed to play. See [the web guide](web/README.md) for controls, private photos, online images, puzzle cuts and browser tests.
 
-## 0.5.0 mobile candidate
+## 0.5.1 mobile candidate
 
-The current source includes the new storybook art and arrangements. See the [release report](store/RELEASE.md) for reproduction steps, benchmarks and outstanding device tests. Run `npm ci`, `npx playwright install chromium webkit`, `npm run build:store` and `npm run test:store` to prepare the offline assets in out/mobile. Those assets are shared by [Android](android/README.md) and [iOS](ios/README.md).
+[Meet the Alidomia universe](docs/alidomia.md). The current source includes the new storybook art and arrangements. See the [release report](store/RELEASE.md) for reproduction steps, benchmarks and outstanding device tests. Run `npm ci`, `npx playwright install chromium webkit`, `npm run build:store` and `npm run test:store` to prepare the offline assets in out/mobile. Those assets are shared by [Android](android/README.md) and [iOS](ios/README.md).
 
 ## Previous downloads for 0.4.0
-The Povestara gallery has new storybook art across nine collections. Layered music, local puzzle clears, replay and the optional challenge timer work as in the previous release.
-[Meet the Povestara universe](docs/povestara.md).
+
 
 - [Download the Android debug APK](downloads/puzzley-v0.4.0-debug.apk)
 - [Download the offline browser build](downloads/puzzley-v0.4.0-web.html) and open it locally
