@@ -57,7 +57,7 @@ async function gallery(browser){
     assert(fx);await page.tap('#leave');
   }
   assert.equal(bytes.size,162);
-  await page.click('#language');await page.click('#books');
+  await page.click('#language');await page.click('[data-mode=ro]');await page.click('#books');
   assert.equal(await page.textContent('#worlds h2'),'Albume');
   await page.close();
   console.log('PASS 9 books, 27 pages, 162 thumbnail and full SVG decodes, 162 distinct pixel hashes, all effect families, EN/RO');

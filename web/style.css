@@ -409,3 +409,6 @@ h1 small::before,h1 small::after{content:"";background:#6354bb;width:.55em;heigh
   #game .round,#hint{height:36px;min-height:36px;width:36px;padding:0}
   #hint span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+
+#languages [data-mode]{width:100%;margin-top:12px;background:var(--pale)}
+#languages [aria-pressed=true]{background:var(--purple);color:white}

@@ -66,7 +66,7 @@ async function gameplay(browser,entry,width,height,touch){
   assert.equal(await page.locator('.picture').count(),6);
   assert.equal(await page.evaluate(()=>[...document.images].filter(el=>el.closest('.picture')).every(img=>img.naturalWidth===400)),true);
   assert.equal(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),true);
-  await page.click('#language');assert.equal(await page.textContent('#play'),'Joacă');await page.click('#language');
+  await page.click('#language');await page.click('[data-mode=ro]');assert.equal(await page.textContent('#play'),'Joacă');await page.click('#language');await page.click('[data-mode=system]');
   await play(page);
   assert.equal(await page.evaluate(()=>Sound.music&&!Sound.muted),true);
   await page.click('#music');assert.equal(await page.evaluate(()=>Sound.music),false);

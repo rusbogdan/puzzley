@@ -129,13 +129,14 @@ async function scores(page){
   assert.equal(await page.textContent('#result'),'★☆☆');
   await page.tap('#new');
   assert.equal(await page.textContent(mark),'✓ 10 ★★★');
-  await page.tap('#language');
+  await page.tap('#language');await page.tap('[data-mode=ro]');
   assert.equal(await page.textContent('#play span'),'Joacă din nou');
   await page.tap('#settingsBtn');await page.tap('#timed');await page.tap('#options .primary');
   assert.equal(await page.textContent(mark),'✓ 10');
   await start(page);await solve(page);
   assert(!(await page.isVisible('#result')));await page.tap('#new');
-  assert.deepEqual(await page.evaluate(()=>Object.entries(localStorage)),[
+  assert.deepEqual(await page.evaluate(()=>Object.entries(localStorage).sort()),[
+    ['puzzley:language','ro'],
     ['puzzley:povestara:1:'+await page.evaluate(()=>Gallery.id(0,0))+':10','3']
   ]);
   console.log('PASS untimed + timed wins, modal and hidden pause, exact sizes, reload, RO, slower + untimed replay preserves best');
@@ -146,7 +147,7 @@ async function privacy(page){
   assert.equal(await page.textContent(mark),'✓ 10');
   await page.tap('#erase');await page.tap('#eraseYes');await page.tap('#options .primary');
   assert(!(await page.isVisible(mark)));
-  assert.deepEqual(await page.evaluate(()=>Object.entries(localStorage)),[['other-app','keep']]);
+  assert.deepEqual(await page.evaluate(()=>Object.entries(localStorage).sort()),[['other-app','keep'],['puzzley:language','ro']]);
   await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}}));
   await page.reload();await start(page);await solve(page);
   assert(await page.isVisible('#temporary'));await page.tap('#new');

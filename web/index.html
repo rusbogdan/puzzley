@@ -13,6 +13,7 @@
   <script defer src="gallery.js"></script>
   <script defer src="puzzle.js"></script>
   <script defer src="audio.js"></script>
+  <script defer src="locale.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -74,7 +75,7 @@
             <path d="M314 13q1 14 14 16-13 2-14 16-2-14-15-16 13-2 15-16" fill="#ffc943" stroke="white" stroke-width="3"/>
           </svg>
         <small>Alidomia</small></h1>
-        <nav><button class="round fullscreen" data-label="fullscreen" data-icon="fit" hidden></button><button id="language" class="round">RO</button><button class="sound round"></button></nav>
+        <nav><button class="round fullscreen" data-label="fullscreen" data-icon="fit" hidden></button><button id="language" class="round" aria-haspopup="dialog"></button><button class="sound round"></button></nav>
       </header>
       <main>
         <section class="choice">
@@ -93,7 +94,7 @@
         <section class="settings">
           <div>
             <h2 data-t="pieces"></h2>
-            <div class="levels" role="group" id="levels"></div>
+            <div class="levels" role="group" id="levels" data-label="pieces"></div>
           </div>
           <div>
             <h2 data-t="shapes"></h2>
@@ -141,6 +142,14 @@
       <button class="round" id="next" data-icon="right" data-label="next"></button>
     </footer>
   </section>
+  <dialog id="languages">
+    <button class="close round" data-label="close" data-icon="close"></button>
+    <h2 data-t="language"></h2>
+    <button data-mode="system" data-t="system"></button>
+    <button data-mode="en" lang="en">English</button>
+    <button data-mode="ro" lang="ro">Română</button>
+    <p id="languageWarning" role="status" hidden data-t="notSaved"></p>
+  </dialog>
   <dialog id="worlds">
     <button class="close round" data-label="close" data-icon="close"></button>
     <h2 data-t="books"></h2>
@@ -181,14 +190,14 @@
     <input id="camera" type="file" accept="image/*" capture="environment" hidden>
     <input id="gallery" type="file" accept="image/*" hidden>
     <p data-t="privacy"></p>
-    <form id="urlForm">
+    <form id="urlForm" novalidate>
       <label for="url" data-t="link"></label>
-      <input type="url" inputmode="url" required autocomplete="off" id="url" placeholder="https://…/picture.jpg">
+      <input type="url" inputmode="url" required autocomplete="off" id="url">
       <button class="primary" type="submit" data-t="load"></button>
     </form>
     <p id="message" role="status"></p>
   </dialog>
-  <dialog id="peek">
+  <dialog id="peek" data-label="peek">
     <button class="close round" data-label="close" data-icon="close"></button>
     <img alt="" id="peekImage">
   </dialog>

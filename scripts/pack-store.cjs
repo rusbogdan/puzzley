@@ -19,9 +19,10 @@ function stage() {
     );
   if (!html.includes('data-baked') || html.includes('illustrations.js')) throw Error('check store template');
   fs.writeFileSync(path.join(dest, 'index.html'), html);
-  for (const name of ['mark.svg', 'nunito.woff', 'OFL.txt', 'style.css', 'gallery.js', 'game.js', 'audio.js', 'puzzle.js'])
+  for (const name of ['mark.svg', 'nunito.woff', 'OFL.txt', 'style.css', 'gallery.js', 'locale.js', 'game.js', 'audio.js', 'puzzle.js'])
     fs.copyFileSync(path.join(web, name), path.join(dest, name));
-  fs.copyFileSync(path.join(root, 'store/privacy.html'), path.join(dest, 'privacy.html'));
+  const privacy = fs.readFileSync(path.join(root, 'store/privacy.html'), 'utf8');
+  fs.writeFileSync(path.join(dest, 'privacy.html'), privacy.replace('</main>', '</main><script src="locale.js"></script>'));
 }
 async function bake() {
   const browser = await chromium.launch();

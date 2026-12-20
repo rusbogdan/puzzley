@@ -47,7 +47,9 @@ async function test(type) {
       });
       assert(await page.evaluate(() => Gallery.packed && storeMode && typeof PictureBook === 'undefined'));
       for (const language of ['en', 'ro']) {
-        if (language === 'ro') await tap('#language');
+        await tap('#language');
+        await tap('[data-mode='+language+']');
+        assert.equal(await page.getAttribute('html','lang'),language);
         const imprint = page.locator('#home h1 small');
         assert.equal(await imprint.textContent(), 'Alidomia');
         const box = await imprint.boundingBox();
@@ -109,7 +111,8 @@ async function test(type) {
       assert.deepEqual(errors, []);
     }
     await tap('#privacyPage');
-    await page.waitForSelector('main h1');
+    await page.waitForSelector('section[lang=ro] h1');
+    assert(await page.isHidden('section[lang=en]'));
     await tap('a[href="index.html"]');
     await page.waitForSelector('#play');
     // Exercise both the low-memory branch and the local photo picker in the offline package.

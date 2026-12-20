@@ -3,6 +3,8 @@ package com.rusbogdan.puzzley;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
@@ -25,6 +27,12 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import org.json.JSONArray;
+
+import java.io.InputStream;
+import java.io.SequenceInputStream;
+import java.nio.charset.StandardCharsets;
+
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
@@ -41,6 +49,46 @@ public final class PuzzleActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> pending;
     private Uri capture;
+
+    // Read the system list, before Android promotes an app resource match.
+    // WebView's navigator.languages can be reduced or stale after a change.
+    @SuppressWarnings("deprecation")
+    private String[] systemLocales() {
+        Configuration config = Resources.getSystem().getConfiguration();
+        String tags;
+        if (Build.VERSION.SDK_INT >= 33) {
+            tags = getSystemService(android.app.LocaleManager.class).getSystemLocales().toLanguageTags();
+        } else if (Build.VERSION.SDK_INT >= 24) {
+            tags = config.getLocales().toLanguageTags();
+        } else {
+            tags = config.locale.toLanguageTag();
+        }
+        return tags.split(",");
+    }
+
+    private String localeScript() {
+        JSONArray locales = new JSONArray();
+        for (String tag : systemLocales()) locales.put(tag);
+        return "window.puzzleyAndroidLocales=" + locales + ";";
+    }
+
+    private void refreshLanguage() {
+        if (web != null) web.evaluateJavascript(localeScript() +
+                "if(window.Language) Language.refresh();", null);
+    }
+
+    @Override public void onConfigurationChanged(Configuration config) {
+        super.onConfigurationChanged(config);
+        refreshLanguage();
+    }
+
+    private InputStream asset(String path) throws IOException {
+        InputStream file = getAssets().open("web" + path);
+        if (!"/locale.js".equals(path)) return file;
+        // Supply preferences synchronously before first paint, without exposing a Java bridge.
+        byte[] prefix = localeScript().getBytes(StandardCharsets.UTF_8);
+        return new SequenceInputStream(new ByteArrayInputStream(prefix), file);
+    }
 
     private static boolean appUrl(Uri uri) {
         return "https".equals(uri.getScheme()) && ASSET_HOST.equals(uri.getHost())
@@ -86,7 +134,7 @@ public final class PuzzleActivity extends Activity {
                     String encoding = mime.startsWith("text/") || "application/javascript".equals(mime) ? "UTF-8" : null;
                     return new WebResourceResponse(mime, encoding, 200, "OK",
                             Collections.singletonMap("X-Content-Type-Options", "nosniff"),
-                            getAssets().open("web" + path));
+                            asset(path));
                 } catch (IOException ignored) { return missing(); }
             }
         });
@@ -99,13 +147,13 @@ public final class PuzzleActivity extends Activity {
                         capture = CameraCaptureProvider.create(PuzzleActivity.this);
                         Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
                         i.putExtra(MediaStore.EXTRA_OUTPUT, capture);
-                        i.setClipData(ClipData.newRawUri("Puzzley camera image", capture));
+                        i.setClipData(ClipData.newRawUri("Puzzley", capture));
                         i.addFlags(TEMP_ACCESS);
                         startActivityForResult(i, CAPTURE);
                         return true;
                     } catch (IOException | RuntimeException unavailable) {
                         clearCapture(true);
-                        Toast.makeText(PuzzleActivity.this, "Camera unavailable. Pick a photo instead.", Toast.LENGTH_SHORT).show();
+                        showCameraWarning();
                     }
                 }
                 try {
@@ -115,6 +163,7 @@ public final class PuzzleActivity extends Activity {
                     startActivityForResult(picker, PICK);
                 } catch (RuntimeException unavailable) {
                     complete(null);
+                    web.evaluateJavascript("showMessage('message','pickerUnavailable')", null);
                 }
                 return true;
             }
@@ -147,10 +196,7 @@ public final class PuzzleActivity extends Activity {
         Matcher engine = Pattern.compile("Chrome/(\\d+)").matcher(settings.getUserAgentString());
         if (engine.find() && Integer.parseInt(engine.group(1)) < 88) {
             web.loadDataWithBaseURL("https://" + ASSET_HOST + "/",
-                    "<!doctype html><meta name='viewport' content='width=device-width, initial-scale=1'>"
-                    + "<body style='font:1.2em sans-serif;background:#e2f6ff;padding:1.5em'>"
-                    + "<h1>Puzzley</h1><p>Update Android System WebView, then reopen Puzzley.</p>"
-                    + "<p>Actualizează Android System WebView, apoi redeschide Puzzley.</p></body>",
+                    NativeLanguage.updatePage(NativeLanguage.romanian(systemLocales())),
                     "text/html", "UTF-8", null);
         } else web.loadUrl("https://" + ASSET_HOST + "/index.html");
     }
@@ -166,11 +212,29 @@ public final class PuzzleActivity extends Activity {
             }
             clearCapture(chosen == null);
             complete(chosen);
+            if (resultCode == RESULT_OK && chosen == null)
+                web.evaluateJavascript("showMessage('message','captureFailed')", null);
         } else if (requestCode == PICK) {
             Uri uri = resultCode == RESULT_OK && data != null ? data.getData() : null;
-            complete(uri != null && "content".equals(uri.getScheme())
-                && !CameraCaptureProvider.AUTHORITY.equals(uri.getAuthority()) ? uri : null);
+            boolean valid = uri != null && "content".equals(uri.getScheme())
+                && !CameraCaptureProvider.AUTHORITY.equals(uri.getAuthority());
+            complete(valid ? uri : null);
+            if (resultCode == RESULT_OK && !valid)
+                web.evaluateJavascript("showMessage('message','badPhoto')", null);
         }
+    }
+
+    private void showCameraWarning() {
+        // Read the effective language, including any session-only override.
+        web.evaluateJavascript("document.documentElement.lang", new ValueCallback<String>() {
+            @Override public void onReceiveValue(String value) {
+                if (web == null) return;
+                boolean ro = "\"ro\"".equals(value)
+                    || (!"\"en\"".equals(value) && NativeLanguage.romanian(systemLocales()));
+                Toast.makeText(PuzzleActivity.this, NativeLanguage.cameraUnavailable(ro),
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void clearCapture(boolean delete) {
@@ -224,7 +288,10 @@ public final class PuzzleActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (web != null) web.onResume();
+        if (web != null) {
+            web.onResume();
+            refreshLanguage();
+        }
     }
 
     @Override protected void onDestroy() {

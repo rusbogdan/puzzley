@@ -4,7 +4,7 @@
 
 Open `index.html` in a recent browser. The artwork, scripts, typeface and synthesized music are all local. No build step, service worker, remote library, analytics, account or backend. Keep the files together, including [Nunito’s SIL Open Font License](OFL.txt). The included WOFF is a Latin/Romanian subset of Nunito Bold.
 
-- Use the picture-book selector to browse **nine worlds of 18 pictures** each. The arrows below the pictures move through three pages of six. Use **My photo** for your own picture. **RO / EN** switches languages.
+- Use the picture-book selector to browse **nine worlds of 18 pictures** each. The arrows below the pictures move through three pages of six. Use **My photo** for your own picture. **EN / RO** opens [language settings](../docs/language.md). System uses the first supported device language and falls back to English. Choose English or Română to save a manual override.
 - Choose **10, 20, 36, 64 or 100** total pieces. **Classic** creates complementary randomly varied Bézier tabs. **Animal cuts** adds removable silhouettes (cat, rabbit, unicorn, butterfly) and their matching frames. At 10 pieces this is nine tiles plus one silhouette, not eleven.
 - Drag a piece upward from the shuffled tray. Alternatively, tap it and then tap its destination. Swipe horizontally along the tray or use the arrow buttons to see more.
 - Join neighbors anywhere on the table. The faded picture gives an optional target: nearby pieces also snap to their home positions. You can pick up and move an entire joined group. Dropping on unrelated pieces moves them aside without breaking their joins.
@@ -23,7 +23,7 @@ The timer is **off by default**. Before playing, enable it under **Options**, ch
 
 These are deliberately generous starting targets for playtesting, not developmental norms. With `n` pieces, the base target in seconds is `8 + n × pace × (1 + 0.17 × log₂(n / 10))`, with 14, 9 or 6 seconds per piece respectively. The search allowance grows with tray size. Multiply by 1.55 for quarter-turns and by 1.12 for animal cuts. Three stars use the target rounded up to a whole second; two use 1.6 times the unrounded target, rounded up. Both limits are inclusive.
 
-Only a stable built-in story ID, exact piece count and best star score (0 for an untimed-only finish) are saved locally. Different age bands, cut styles and rotation settings share that best score for the same story and count. Slower or untimed replays never lower it. No age band, time history or custom picture is saved. Use **Options → Clear progress** to erase these records. If browser storage is blocked, progress lasts only for this session. Progress is specific to the browser or installed app and does not sync.
+For progress, a stable built-in story ID, exact piece count and best star score (0 for an untimed-only finish) are saved locally. Different age bands, cut styles and rotation settings share that best score for the same story and count. Slower or untimed replays never lower it. No age band, time history or custom picture is saved. Use **Options → Clear progress** to erase these records while keeping your language choice. If browser storage is blocked, progress lasts only for this session. Progress is specific to the browser or installed app and does not sync.
 
 ## Pictures and privacy
 
