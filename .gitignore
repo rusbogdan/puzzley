@@ -10,3 +10,10 @@
 *.keystore
 *.dpapi
 *.aab
+
+*.mobileprovision
+*.ipa
+*.xcarchive/
+*.p8
+.env
+__pycache__/

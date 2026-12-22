@@ -1,3 +1,5 @@
+> Historical kit. Use [publication.md](../publication.md) for the current candidate. Earlier signing and testing claims apply only to the old kit.
+
 # Puzzley 0.5.1 · release candidate report
 
 Alidomia is now visible beneath the Puzzley wordmark in both languages. Existing progress uses the previous storage key for continuity. The previous builds in downloads remain unchanged. The candidate uses build number 6 and the existing Android identifier com.rusbogdan.puzzley. The same identifier is proposed for iOS. Check both consoles for ownership and version availability.

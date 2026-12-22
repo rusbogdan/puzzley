@@ -1,5 +1,7 @@
 # Puzzley
 
+[Current store candidate and publisher checklist](publication.md). The public downloads below are earlier builds.
+
 ## Test 0.5.2 on your phone
 
 - [Download Puzzley Preview for Android](https://github.com/rusbogdan/puzzley/raw/refs/heads/main/downloads/puzzley-v0.5.2-debug.apk) (36 MiB). It runs offline and installs alongside Puzzley 0.4.0. Each app keeps its own progress.
@@ -22,9 +24,9 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 
 Open <http://127.0.0.1:8080/>. No npm install, sign-in or image upload is needed to play. See [the web guide](web/README.md) for controls, private photos, online images, puzzle cuts and browser tests.
 
-## 0.5.2 mobile candidate
+## 0.5.3 mobile candidate
 
-[Meet the Alidomia universe](docs/alidomia.md). The current source includes the new storybook art and arrangements. See the [release report](store/RELEASE.md) for reproduction steps, benchmarks and outstanding device tests. Run `npm ci`, `npx playwright install chromium webkit`, `npm run build:store` and `npm run test:store` to prepare the offline assets in out/mobile. Those assets are shared by [Android](android/README.md) and [iOS](ios/README.md).
+[Meet the Alidomia universe](docs/alidomia.md). The current source includes the new storybook art and arrangements. See the [publisher guide](publication.md) for reproduction steps, benchmarks and outstanding device tests. Run `npm ci`, `npx playwright install chromium webkit`, `npm run build:store` and `npm run test:store` to prepare the offline assets in out/mobile. Those assets are shared by [Android](android/README.md) and [iOS](ios/README.md).
 
 ## Previous downloads for 0.4.0
 

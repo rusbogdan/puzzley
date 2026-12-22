@@ -22,6 +22,13 @@ struct GameView: UIViewRepresentable {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default()
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
+        // WebKit can reduce navigator.languages to a single preference.
+        if let data = try? JSONEncoder().encode(Locale.preferredLanguages),
+           let tags = String(data: data, encoding: .utf8) {
+            let script = WKUserScript(source: "window.puzzleyAndroidLocales = " + tags + ";",
+                                      injectionTime: .atDocumentStart, forMainFrameOnly: true)
+            config.userContentController.addUserScript(script)
+        }
         let view = WKWebView(frame: .zero, configuration: config)
         view.isOpaque = false
         view.navigationDelegate = context.coordinator

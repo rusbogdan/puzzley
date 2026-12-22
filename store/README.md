@@ -1,3 +1,5 @@
+> Historical kit. Use [publication.md](../publication.md) for the current candidate. Earlier signing and testing claims apply only to the old kit.
+
 # Puzzley · Alidomia
 
 Follow the [Google Play walkthrough](PLAY-GUIDE.md) for the first upload. See the [release report](RELEASE.md) for testing and performance, and the [iOS instructions](../ios/README.md) for the separate Xcode build.

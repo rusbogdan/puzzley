@@ -1,3 +1,5 @@
+> Historical kit. Use [publication.md](../publication.md) for the current candidate. Earlier signing and testing claims apply only to the old kit.
+
 # Puzzley · Your first Google Play release
 
 Start in [Google Play Console](https://play.google.com/console/). Use the account authorized to publish for TIMEL.ES SRL. The signed file is ready for **internal testing**. No release has been submitted to Google.
