@@ -54,8 +54,8 @@ const words={
 
 };
 let locale;
-const t=k=>words[k][locale];
-const pieceCount=n=>n+(locale && n>=20?' de ':' ')+t('total');
+const t=k=>Language.text(words[k]);
+const pieceCount=n=>n+(locale==='ro' && n>=20?' de ':' ')+t('total');
 function showMessage(id,key){
   $(id).dataset.message=key;
   $(id).textContent=key?t(key):'';
@@ -247,12 +247,12 @@ function card(src,name,index,handler){
 }
 function shelf(){
   const world=Gallery.worlds[book];
-  $('books').innerHTML=icon('grid')+'<span>'+world.name[locale]+'</span> ▾';
-  label($('books'),t('books')+': '+world.name[locale]);
+  $('books').innerHTML=icon('grid')+'<span>'+Language.text(world.name)+'</span> ▾';
+  label($('books'),t('books')+': '+Language.text(world.name));
   $('page').textContent=(page+1)+' / 3';
   const items=[];
   for(let i=page*6;i<page*6+6;i++){
-    items.push(card(Gallery.source(book,i,true),Gallery.label(book,i,locale),i,()=>{picture=i;choose();}));
+    items.push(card(Gallery.source(book,i,true),Language.text([Gallery.label(book,i,0),Gallery.label(book,i,1)]),i,()=>{picture=i;choose();}));
   }
   if(custom) items.push(card(custom,t('myPhoto'),-1,()=>{picture=-1;choose();}));
   $('pictures').replaceChildren(...items);choose();
@@ -263,7 +263,7 @@ function browse(delta){
 $('earlier').onclick=()=>browse(-1);$('later').onclick=()=>browse(1);
 function renderBooks(){
   const items=Gallery.worlds.map((world,w)=>{
-    const el=card(Gallery.source(w,0,true),world.name[locale],w,()=>{
+    const el=card(Gallery.source(w,0,true),Language.text(world.name),w,()=>{
       book=w;page=picture=0;shelf();$('worlds').close();
     });
     pressed(el,w===book);return el;
@@ -285,7 +285,7 @@ function renderOptions(){
   challengePanel();audioUI();
   $('turns').disabled=!!game;$('turns').checked=rotating;$('guide').checked=guide;
   $('turnHelp').textContent=t('turnHelp')+(game?' '+t('nextGame'):'');
-  $('track').replaceChildren(...Sound.songs.map((s,i)=>new Option(s.name[locale],i,false,i===Sound.track)));
+  $('track').replaceChildren(...Sound.songs.map((s,i)=>new Option(Language.text(s.name),i,false,i===Sound.track)));
 }
 function options(){
   showMessage('eraseMessage','');renderOptions();$('options').showModal();
@@ -323,7 +323,16 @@ function lobby(){
 }
 $('classic').onclick=()=>{magic=false;choose();};
 $('magic').onclick=()=>{magic=true;choose();};
-$('language').onclick=()=>$('languages').showModal();
+for(const [code,name] of Object.entries(Language.names)){
+  if(code==='en'||code==='ro')continue;
+  const b=document.createElement('button');
+  b.dataset.mode=b.lang=code;b.dir='auto';b.textContent=name;
+  $('languages').insertBefore(b,$('languageWarning'));
+}
+$('language').onclick=()=>{
+  $('languages').showModal();
+  $('languages').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+};
 all('[data-mode]').forEach(button=>button.onclick=()=>{
   Language.select(button.dataset.mode);
   if($('languageWarning').hidden)$('languages').close();
@@ -333,7 +342,7 @@ all('dialog h2').forEach(h=>{
   h.parentElement.setAttribute('aria-labelledby',h.id);
 });
 Language.onchange=(lang,mode,saved)=>{
-  const next=lang==='ro'?1:0;
+  const next=lang;
   if(locale!==next){
     locale=next;
     lobby();
@@ -349,7 +358,7 @@ Language.onchange=(lang,mode,saved)=>{
     }
   }
   $('language').textContent=lang.toUpperCase();
-  label($('language'),t('language')+': '+(mode==='system'?t('system')+' · ':'')+(locale?'Română':'English'));
+  label($('language'),t('language')+': '+(mode==='system'?t('system')+' · ':'')+Language.names[lang]);
   all('[data-mode]').forEach(b=>pressed(b,b.dataset.mode===mode));
   $('languageWarning').hidden=saved;
 };

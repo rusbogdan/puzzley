@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Puzzley";
+"NSCameraUsageDescription" = "Tire uma foto para criar um quebra-cabeça neste dispositivo.";
+"NSPhotoLibraryUsageDescription" = "Selecione uma foto para criar um quebra-cabeça neste dispositivo.";

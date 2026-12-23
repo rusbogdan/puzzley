@@ -2,8 +2,8 @@
   "en-US": {
     "title": "Puzzley",
     "short": "Explore Alidomia with 162 offline jigsaws or turn a photo into a puzzle.",
-    "full": "Follow Aru over a rainbow, meet Nox under the stars or ride the Cloud Express. Nine picture books take you through Alidomia, with 162 scenes to piece together.\n\nStart with 10 pieces or try 20, 36, 64 or 100. Drag pieces into place or tap a piece and then its destination. Matching pieces snap together. Choose classic or animal-shaped cuts, hide the guide or turn on rotation for an extra challenge. A hint is always close by.\n\nPlay at your own pace with five music tracks, or try the optional timer and earn up to three stars. Your progress stays on this device.\n\nYou can also turn a picture from your gallery or camera into a puzzle. Photos are optional and processed on your device.\n\nPlay offline in English or Romanian. No ads, accounts or in-app purchases.",
-    "release-notes": "Follow the system language or save English or Romanian. The offline game now remembers your choice.",
+    "full": "Follow Aru over a rainbow, meet Nox under the stars or ride the Cloud Express. Nine picture books take you through Alidomia, with 162 scenes to piece together.\n\nStart with 10 pieces or try 20, 36, 64 or 100. Drag pieces into place or tap a piece and then its destination. Matching pieces snap together. Choose classic or animal-shaped cuts, hide the guide or turn on rotation for an extra challenge. A hint is always close by.\n\nPlay at your own pace with five music tracks, or try the optional timer and earn up to three stars. Your progress stays on this device.\n\nYou can also turn a picture from your gallery or camera into a puzzle. Photos are optional and processed on your device.\n\nPlay offline in 31 languages. No ads, accounts or in-app purchases.",
+    "release-notes": "Choose from 31 languages or follow your device language.",
     "subtitle": "Picture books in pieces",
     "keywords": "jigsaw,offline,animals,unicorn,photo,rotation,shapes,Alidomia,relax",
     "review": "No login. Pick a scene, choose a size, tap Play and drag from the tray. Try Hint. Photos are optional. Camera and Gallery rely on system UI and all puzzles work if access is denied. Open Privacy in the lobby."
@@ -11,10 +11,271 @@
   "ro-RO": {
     "title": "Puzzley",
     "short": "Descoperă Alidomia cu 162 de puzzle-uri offline sau creează unul dintr-o poză.",
-    "full": "Zboară cu Aru peste curcubeu, întâlnește-l pe Nox sub cerul înstelat sau urcă în Trenul norilor. Nouă albume te poartă prin Alidomia, cu 162 de imagini de reconstituit, piesă cu piesă.\n\nÎncepe cu 10 piese sau încearcă 20, 36, 64 ori 100. Trage piesele la locul lor sau atinge o piesă și apoi locul în care vrei să o așezi. Piesele potrivite se prind una de alta. Alege piese clasice sau în formă de animăluțe. Pentru o provocare în plus, ascunde imaginea ajutătoare sau activează rotirea pieselor. Poți oricând să ceri un indiciu.\n\nJoacă-te în ritmul tău pe una dintre cele cinci melodii sau pornește cronometrul și câștigă până la trei stele. Progresul rămâne pe dispozitiv.\n\nPoți transforma într-un puzzle și o fotografie din galerie sau una făcută cu camera. Fotografiile sunt opționale și sunt prelucrate pe dispozitiv.\n\nJoacă-te offline în română sau engleză, fără reclame, conturi sau achiziții în aplicație.",
-    "release-notes": "Urmează limba sistemului sau alege româna ori engleza. Jocul reține alegerea și când ești offline.",
+    "full": "Zboară cu Aru peste curcubeu, întâlnește-l pe Nox sub cerul înstelat sau urcă în Trenul norilor. Nouă albume te poartă prin Alidomia, cu 162 de imagini de reconstituit, piesă cu piesă.\n\nÎncepe cu 10 piese sau încearcă 20, 36, 64 ori 100. Trage piesele la locul lor sau atinge o piesă și apoi locul în care vrei să o așezi. Piesele potrivite se prind una de alta. Alege piese clasice sau în formă de animăluțe. Pentru o provocare în plus, ascunde imaginea ajutătoare sau activează rotirea pieselor. Poți oricând să ceri un indiciu.\n\nJoacă-te în ritmul tău pe una dintre cele cinci melodii sau pornește cronometrul și câștigă până la trei stele. Progresul rămâne pe dispozitiv.\n\nPoți transforma într-un puzzle și o fotografie din galerie sau una făcută cu camera. Fotografiile sunt opționale și sunt prelucrate pe dispozitiv.\n\nJoacă-te offline în 31 de limbi, fără reclame, conturi sau achiziții în aplicație.",
+    "release-notes": "Alege una dintre cele 31 de limbi sau urmează limba dispozitivului.",
     "subtitle": "Albume din piese",
     "keywords": "puzzle,offline,animale,unicorn,fotografie,rotire,forme,Alidomia,relaxare",
     "review": "Fără cont. Alege imaginea și numărul de piese, începe jocul și trage piesele din tavă. Încearcă un indiciu. Camera și galeria sunt opționale și folosesc interfața sistemului. Toate imaginile incluse funcționează fără acces. Politica este în meniul principal."
+  },
+  "ar-SA": {
+    "title": "Puzzley",
+    "subtitle": "ألغاز الصور",
+    "short": "ركّب 162 صورة أو حوّل صورتك إلى أحجية.",
+    "full": "ركّب 162 صورة أو حوّل صورتك إلى أحجية.\n\nاستكشف تسعة كتب مصوّرة. اختر من 10 إلى 100 قطعة واسحب كل قطعة إلى مكانها. جرّب تدوير القطع أو طلب تلميح أو اللعب مع مؤقّت.\n\nالعب بلا إنترنت أو إعلانات أو حسابات أو مشتريات. يُحفظ تقدّمك على جهازك. اختر من بين 31 لغة أو استخدم لغة جهازك.",
+    "review": "يمكنك اللعب دون تسجيل الدخول. اختر صورة للبدء. استخدام الكاميرا هو اختياري.",
+    "keywords": "الألغاز والحيوانات والصور,حاليا",
+    "release-notes": "اختر من بين 31 لغة أو استخدم لغة جهازك."
+  },
+  "bn-BD": {
+    "title": "Puzzley",
+    "subtitle": "ছবির ধাঁধা",
+    "short": "১৬২টি পাজল মেলান বা নিজের ছবি দিয়ে পাজল বানান।",
+    "full": "১৬২টি পাজল মেলান বা নিজের ছবি দিয়ে পাজল বানান।\n\nনয়টি ছবির বই ঘুরে দেখুন। ১০ থেকে ১০০টি টুকরো বেছে নিয়ে প্রতিটি টুকরো টেনে ঠিক জায়গায় বসান। টুকরো ঘোরান, ইঙ্গিত নিন বা সময় ধরে খেলুন।\n\nবিজ্ঞাপন, অ্যাকাউন্ট বা কেনাকাটা ছাড়াই অফলাইনে খেলুন। আপনার অগ্রগতি ডিভাইসে সংরক্ষিত থাকে। ৩১টি ভাষা থেকে বেছে নিন বা ডিভাইসের ভাষা ব্যবহার করুন।",
+    "review": "আপনি সাইন ইন না করে খেলতে পারেন। শুরু করার জন্য একটি ছবি নির্বাচন করুন। ক্যামেরা ব্যবহার করা ঐচ্ছিক।",
+    "keywords": "ধাঁধা,প্রাণী,ফটো,অফলাইন",
+    "release-notes": "৩১টি ভাষা থেকে বেছে নিন বা ডিভাইসের ভাষা ব্যবহার করুন।"
+  },
+  "da-DK": {
+    "title": "Puzzley",
+    "subtitle": "Billedpuslespil",
+    "short": "Læg 162 puslespil eller brug dit eget foto.",
+    "full": "Læg 162 puslespil eller brug dit eget foto.\n\nUdforsk ni billedbøger. Vælg 10 til 100 brikker. Træk brikkerne på plads eller tryk på en brik og så på brættet. Prøv dyreformer, rotation, tip og tidtagning.\n\nSpil offline uden reklamer, konto eller køb. Fremskridt gemmes på enheden. Vælg sprog i indstillingerne eller følg enhedens sprog.",
+    "review": "Intet login kræves. Vælg et billede og tryk på Spil. Kameraet er valgfrit.",
+    "keywords": "puslespil,dyr,fotos,offline",
+    "release-notes": "Vælg sprog i indstillingerne eller følg enhedens sprog."
+  },
+  "de-DE": {
+    "title": "Puzzley",
+    "subtitle": "Bilderpuzzles",
+    "short": "Löse 162 Puzzles oder verwandle ein eigenes Foto in ein Puzzle.",
+    "full": "Löse 162 Puzzles oder verwandle ein eigenes Foto in ein Puzzle.\n\nEntdecke neun Bilderbücher. Wähle zwischen 10 und 100 Teilen und ziehe sie an die richtige Stelle. Drehe die Teile, nutze Tipps oder spiele gegen die Zeit.\n\nSpiele offline ohne Werbung, Konto oder Käufe. Dein Fortschritt bleibt auf deinem Gerät. Wähle eine von 31 Sprachen oder übernimm die Gerätesprache.",
+    "review": "Sie können spielen, ohne sich anzumelden. Wählen Sie ein Bild aus, um zu starten. Die Verwendung der Kamera ist optional.",
+    "keywords": "Puzzles,Tiere,Fotos,offline",
+    "release-notes": "Wähle eine von 31 Sprachen oder übernimm die Gerätesprache."
+  },
+  "es-ES": {
+    "title": "Puzzley",
+    "subtitle": "Puzles ilustrados",
+    "short": "Resuelve 162 puzles o crea uno con tu propia foto.",
+    "full": "Resuelve 162 puzles o crea uno con tu propia foto.\n\nExplora nueve libros ilustrados. Elige entre 10 y 100 piezas y arrástralas a su sitio. Puedes girarlas, pedir pistas o jugar contrarreloj.\n\nJuega sin conexión, sin anuncios, cuentas ni compras. Tu progreso se guarda en el dispositivo. Elige uno de los 31 idiomas o usa el del dispositivo.",
+    "review": "Puedes jugar sin iniciar sesión. Elige una imagen para comenzar. El uso de la cámara es opcional.",
+    "keywords": "Puzzles,animales,fotos,fuera de línea",
+    "release-notes": "Elige uno de los 31 idiomas o usa el del dispositivo."
+  },
+  "fa-IR": {
+    "title": "Puzzley",
+    "subtitle": "پازل تصویری",
+    "short": "۱۶۲ پازل را بچینید یا با عکس خودتان پازل بسازید.",
+    "full": "۱۶۲ پازل را بچینید یا با عکس خودتان پازل بسازید.\n\n۹ کتاب تصویری را ورق بزنید. بین ۱۰ تا ۱۰۰ قطعه انتخاب کنید و هر قطعه را به جای خودش بکشید. قطعات را بچرخانید، راهنمایی بگیرید یا با زمان‌سنج بازی کنید.\n\nبدون اینترنت، تبلیغات، حساب کاربری یا خرید بازی کنید. پیشرفت شما روی دستگاه ذخیره می‌شود. از میان ۳۱ زبان انتخاب کنید یا از زبان دستگاه استفاده کنید.",
+    "review": "شما می توانید بدون ورود به آن بازی کنید. یک تصویر برای شروع انتخاب کنید. استفاده از دوربین اختیاری است.",
+    "keywords": "پازل,حیوانات,عکس,آفلاین",
+    "release-notes": "از میان ۳۱ زبان انتخاب کنید یا از زبان دستگاه استفاده کنید."
+  },
+  "fr-FR": {
+    "title": "Puzzley",
+    "subtitle": "Puzzles illustrés",
+    "short": "Assemblez 162 puzzles ou créez le vôtre à partir d’une photo.",
+    "full": "Assemblez 162 puzzles ou créez le vôtre à partir d’une photo.\n\nExplorez neuf livres illustrés. Choisissez de 10 à 100 pièces et faites-les glisser au bon endroit. Activez la rotation, demandez un indice ou jouez contre la montre.\n\nJouez hors ligne, sans publicité, compte ni achat. Votre progression reste sur votre appareil. Choisissez l’une des 31 langues ou suivez la langue de votre appareil.",
+    "review": "On peut jouer sans se connecter. Choisissez une image pour commencer. L'utilisation de l'appareil photo est optionnelle.",
+    "keywords": "puzzles,animaux,photos,hors ligne",
+    "release-notes": "Choisissez l’une des 31 langues ou suivez la langue de votre appareil."
+  },
+  "hi-IN": {
+    "title": "Puzzley",
+    "subtitle": "चित्र पहेलियाँ",
+    "short": "162 पहेलियाँ सुलझाएँ या अपनी फ़ोटो से पहेली बनाएँ।",
+    "full": "162 पहेलियाँ सुलझाएँ या अपनी फ़ोटो से पहेली बनाएँ।\n\nनौ चित्रों वाली किताबें देखें। 10 से 100 तक टुकड़े चुनें और उन्हें खींचकर सही जगह पर रखें। टुकड़े घुमाएँ, संकेत लें या टाइमर लगाकर खेलें।\n\nबिना विज्ञापन, खाते या खरीदारी के ऑफ़लाइन खेलें। आपकी प्रगति आपके डिवाइस पर सेव होती है। 31 भाषाओं में से एक चुनें या डिवाइस की भाषा इस्तेमाल करें।",
+    "review": "आप साइन इन किए बिना खेल सकते हैं। शुरू करने के लिए एक तस्वीर चुनें। कैमरे का उपयोग करना वैकल्पिक है।",
+    "keywords": "पहेली,जानवरों,तस्वीरें,ऑफ़लाइन",
+    "release-notes": "31 भाषाओं में से एक चुनें या डिवाइस की भाषा इस्तेमाल करें।"
+  },
+  "id-ID": {
+    "title": "Puzzley",
+    "subtitle": "Puzzle gambar",
+    "short": "Susun 162 puzzle atau buat puzzle dari fotomu sendiri.",
+    "full": "Susun 162 puzzle atau buat puzzle dari fotomu sendiri.\n\nJelajahi sembilan buku bergambar. Pilih 10 hingga 100 keping dan seret setiap keping ke tempatnya. Coba putar kepingan, gunakan petunjuk atau mainkan dengan pewaktu.\n\nMainkan secara luring tanpa iklan, akun atau pembelian. Kemajuan tersimpan di perangkatmu. Pilih satu dari 31 bahasa atau gunakan bahasa perangkat.",
+    "review": "Anda bisa bermain tanpa masuk. Pilih gambar untuk memulai. Menggunakan kamera adalah opsional.",
+    "keywords": "teka-teki,hewan,foto,offline",
+    "release-notes": "Pilih satu dari 31 bahasa atau gunakan bahasa perangkat."
+  },
+  "it-IT": {
+    "title": "Puzzley",
+    "subtitle": "Puzzle illustrati",
+    "short": "Risolvi 162 puzzle o creane uno con una tua foto.",
+    "full": "Risolvi 162 puzzle o creane uno con una tua foto.\n\nEsplora nove libri illustrati. Scegli da 10 a 100 pezzi e trascinali al posto giusto. Puoi ruotare i pezzi, chiedere un suggerimento o giocare contro il tempo.\n\nGioca offline senza pubblicità, account o acquisti. I progressi restano sul dispositivo. Scegli una delle 31 lingue o usa quella del dispositivo.",
+    "review": "Si può giocare senza firmare. Scegli un'immagine da avviare. L'utilizzo della fotocamera è facoltativo.",
+    "keywords": "puzzle,animali,foto,offline",
+    "release-notes": "Scegli una delle 31 lingue o usa quella del dispositivo."
+  },
+  "ja-JP": {
+    "title": "Puzzley",
+    "subtitle": "ジグソーパズル",
+    "short": "162種類のパズルに挑戦。自分の写真でも遊べます。",
+    "full": "162種類のパズルに挑戦。自分の写真でも遊べます。\n\n9冊の絵本から好きな絵を選び、10～100ピースのパズルを組み立てよう。ピースをドラッグしてはめ込み、回転やヒント、タイマーも試してみよう。\n\n広告や課金はなく、アカウントも不要。オフラインで遊べて、進み具合は端末に保存されます。 31言語から選ぶか、端末の言語設定に合わせられます。",
+    "review": "サインインせずにプレイできます。 画像を選択して開始してください。 カメラの使用は任意です。",
+    "keywords": "パズル,動物,写真,オフライン",
+    "release-notes": "31言語から選ぶか、端末の言語設定に合わせられます。"
+  },
+  "ko-KR": {
+    "title": "Puzzley",
+    "subtitle": "그림 퍼즐",
+    "short": "162개의 그림 퍼즐을 맞추거나 내 사진으로 퍼즐을 만들어 보세요.",
+    "full": "162개의 그림 퍼즐을 맞추거나 내 사진으로 퍼즐을 만들어 보세요.\n\n그림책 아홉 권을 둘러보세요. 10개부터 100개까지 조각 수를 고르고 조각을 제자리에 끌어다 놓으세요. 조각을 돌리거나 힌트를 보고 시간 제한에도 도전해 보세요.\n\n광고, 계정, 결제 없이 오프라인으로 즐기세요. 진행 상황은 기기에 저장됩니다. 31개 언어 중 하나를 선택하거나 기기 언어를 사용하세요.",
+    "review": "로그인하지 않고 플레이할 수 있습니다. 시작할 그림을 선택하십시오. 카메라를 사용하는 것은 선택 사항입니다.",
+    "keywords": "퍼즐,동물,사진,오프라인",
+    "release-notes": "31개 언어 중 하나를 선택하거나 기기 언어를 사용하세요."
+  },
+  "mr-IN": {
+    "title": "Puzzley",
+    "subtitle": "चित्रकोडी",
+    "short": "१६२ कोडी सोडवा किंवा स्वतःच्या फोटोचे कोडे बनवा.",
+    "full": "१६२ कोडी सोडवा किंवा स्वतःच्या फोटोचे कोडे बनवा.\n\nनऊ चित्रपुस्तके पाहा. १० ते १०० तुकडे निवडा आणि प्रत्येक तुकडा ओढून योग्य जागी ठेवा. तुकडे फिरवा, संकेत घ्या किंवा वेळ लावून खेळा.\n\nजाहिराती, खाते किंवा खरेदीशिवाय ऑफलाइन खेळा. तुमची प्रगती तुमच्या डिव्हाइसवर जतन होते. ३१ भाषांपैकी एक निवडा किंवा डिव्हाइसची भाषा वापरा.",
+    "review": "तुम्ही साइन इन न करता खेळू शकता. प्रारंभ करण्यासाठी चित्र निवडा. कॅमेरा वापरणे ऐच्छिक आहे.",
+    "keywords": "कोडी,प्राणी,छायाचित्रे,ऑफलाईन",
+    "release-notes": "३१ भाषांपैकी एक निवडा किंवा डिव्हाइसची भाषा वापरा."
+  },
+  "ms-MY": {
+    "title": "Puzzley",
+    "subtitle": "Teka-teki gambar",
+    "short": "Susun 162 teka-teki gambar atau gunakan foto sendiri.",
+    "full": "Susun 162 teka-teki gambar atau gunakan foto sendiri.\n\nTerokai sembilan buku bergambar. Pilih antara 10 hingga 100 keping dan seret setiap keping ke tempatnya. Cuba putar kepingan, gunakan petunjuk atau main dengan pemasa.\n\nMain di luar talian tanpa iklan, akaun atau pembelian. Kemajuan disimpan pada peranti anda. Pilih satu daripada 31 bahasa atau gunakan bahasa peranti.",
+    "review": "Anda boleh bermain tanpa mendaftar masuk. Pilih gambar untuk bermula. Menggunakan kamera merupakan pilihan.",
+    "keywords": "teka-teki,haiwan,foto,luar talian",
+    "release-notes": "Pilih satu daripada 31 bahasa atau gunakan bahasa peranti."
+  },
+  "nb-NO": {
+    "title": "Puzzley",
+    "subtitle": "Bildepuslespill",
+    "short": "Legg 162 puslespill eller bruk ditt eget bilde.",
+    "full": "Legg 162 puslespill eller bruk ditt eget bilde.\n\nUtforsk ni bildebøker. Velg 10 til 100 brikker. Dra brikkene på plass eller trykk på en brikke og så på brettet. Prøv dyreformer, rotasjon, hint og tidtaking.\n\nSpill uten nett, reklame, konto eller kjøp. Fremgangen lagres på enheten. Velg språk i innstillingene eller følg enhetens språk.",
+    "review": "Ingen innlogging kreves. Velg et bilde og trykk på Spill. Kameraet er valgfritt.",
+    "keywords": "puslespill,dyr,bilder,offline",
+    "release-notes": "Velg språk i innstillingene eller følg enhetens språk."
+  },
+  "nl-NL": {
+    "title": "Puzzley",
+    "subtitle": "Legpuzzels",
+    "short": "Maak 162 puzzels of gebruik je eigen foto.",
+    "full": "Maak 162 puzzels of gebruik je eigen foto.\n\nOntdek negen prentenboeken. Kies 10 tot 100 stukjes en sleep ze naar de juiste plek. Draai stukjes, vraag om een hint of speel tegen de klok.\n\nSpeel offline zonder advertenties, account of aankopen. Je voortgang blijft op je apparaat. Kies een van de 31 talen of gebruik de taal van je apparaat.",
+    "review": "Je kunt spelen zonder je aan te melden. Kies een foto om te starten. Het gebruik van de camera is optioneel.",
+    "keywords": "puzzels,dieren,foto's,offline",
+    "release-notes": "Kies een van de 31 talen of gebruik de taal van je apparaat."
+  },
+  "pl-PL": {
+    "title": "Puzzley",
+    "subtitle": "Układanki obrazkowe",
+    "short": "Ułóż 162 puzzle lub stwórz własną układankę ze zdjęcia.",
+    "full": "Ułóż 162 puzzle lub stwórz własną układankę ze zdjęcia.\n\nOdkryj dziewięć książek z obrazkami. Wybierz od 10 do 100 elementów i przeciągnij je na miejsce. Obracaj elementy, korzystaj z podpowiedzi lub graj na czas.\n\nGraj offline bez reklam, konta i zakupów. Postępy są zapisywane na urządzeniu. Wybierz jeden z 31 języków lub użyj języka urządzenia.",
+    "review": "Możesz grać bez logowania. Wybierz zdjęcie, aby rozpocząć. Korzystanie z kamery jest opcjonalne.",
+    "keywords": "puzzle,zwierzęta,zdjęcia,offline",
+    "release-notes": "Wybierz jeden z 31 języków lub użyj języka urządzenia."
+  },
+  "pt-BR": {
+    "title": "Puzzley",
+    "subtitle": "Quebra-cabeças",
+    "short": "Monte 162 quebra-cabeças ou crie um com sua foto.",
+    "full": "Monte 162 quebra-cabeças ou crie um com sua foto.\n\nExplore nove livros ilustrados. Escolha de 10 a 100 peças e arraste cada uma até o lugar certo. Gire as peças, peça dicas ou jogue contra o relógio.\n\nJogue offline, sem anúncios, contas ou compras. Seu progresso fica salvo no dispositivo. Escolha um dos 31 idiomas ou use o idioma do dispositivo.",
+    "review": "Você pode jogar sem entrar. Escolha uma imagem para começar. Usar a câmera é opcional.",
+    "keywords": "quebra-cabeças,animais,fotos,offline",
+    "release-notes": "Escolha um dos 31 idiomas ou use o idioma do dispositivo."
+  },
+  "ru-RU": {
+    "title": "Puzzley",
+    "subtitle": "Пазлы с картинками",
+    "short": "Соберите 162 пазла или создайте свой из фотографии.",
+    "full": "Соберите 162 пазла или создайте свой из фотографии.\n\nОткройте девять книжек с картинками. Выберите от 10 до 100 деталей и перетащите их на свои места. Поворачивайте детали, пользуйтесь подсказками или играйте на время.\n\nИграйте без интернета, рекламы, регистрации и покупок. Прогресс сохраняется на устройстве. Выберите один из 31 языка или используйте язык устройства.",
+    "review": "Вы можете играть, не подписываясь. Выберите картинку для начала. Использование камеры является необязательным.",
+    "keywords": "головоломки,животные,фотографии,оффлайн",
+    "release-notes": "Выберите один из 31 языка или используйте язык устройства."
+  },
+  "sv-SE": {
+    "title": "Puzzley",
+    "subtitle": "Bildpussel",
+    "short": "Lägg 162 pussel eller använd ett eget foto.",
+    "full": "Lägg 162 pussel eller använd ett eget foto.\n\nUtforska nio bilderböcker. Välj 10 till 100 bitar. Dra bitarna på plats eller tryck på en bit och sedan på brädet. Prova djurformer, rotation, tips och tidtagning.\n\nSpela offline utan reklam, konto eller köp. Framstegen sparas på enheten. Välj språk i inställningarna eller följ enhetens språk.",
+    "review": "Ingen inloggning behövs. Välj en bild och tryck på Spela. Kameran är valfri.",
+    "keywords": "pussel,djur,foton,offline",
+    "release-notes": "Välj språk i inställningarna eller följ enhetens språk."
+  },
+  "ta-IN": {
+    "title": "Puzzley",
+    "subtitle": "படப் புதிர்கள்",
+    "short": "162 படப் புதிர்களை முடிக்கவும் அல்லது உங்கள் படத்தைப் பயன்படுத்தவும்.",
+    "full": "162 படப் புதிர்களை முடிக்கவும் அல்லது உங்கள் படத்தைப் பயன்படுத்தவும்.\n\nஒன்பது படப் புத்தகங்களைப் பாருங்கள். 10 முதல் 100 துண்டுகள் வரை தேர்ந்தெடுத்து ஒவ்வொன்றையும் சரியான இடத்திற்கு இழுக்கவும். துண்டுகளைச் சுழற்றலாம், குறிப்புகளைப் பெறலாம் அல்லது நேரம் பார்த்து விளையாடலாம்.\n\nவிளம்பரம், கணக்கு, கொள்முதல் எதுவும் இல்லாமல் இணையமின்றி விளையாடலாம். முன்னேற்றம் சாதனத்தில் சேமிக்கப்படும். 31 மொழிகளில் ஒன்றைத் தேர்ந்தெடுக்கலாம் அல்லது சாதனத்தின் மொழியைப் பயன்படுத்தலாம்.",
+    "review": "நீங்கள் உள்நுழையாமல் விளையாடலாம். தொடங்க ஒரு படத்தைத் தேர்ந்தெடுக்கவும். கேமராவைப் பயன்படுத்துவது விருப்பமானது.",
+    "keywords": "துண்டுகள்,கேமரா,தொகுப்பு",
+    "release-notes": "31 மொழிகளில் ஒன்றைத் தேர்ந்தெடுக்கலாம் அல்லது சாதனத்தின் மொழியைப் பயன்படுத்தலாம்."
+  },
+  "te-IN": {
+    "title": "Puzzley",
+    "subtitle": "చిత్ర పజిల్స్",
+    "short": "162 పజిల్స్ పూర్తి చేయండి లేదా మీ ఫోటోతో పజిల్ తయారు చేయండి.",
+    "full": "162 పజిల్స్ పూర్తి చేయండి లేదా మీ ఫోటోతో పజిల్ తయారు చేయండి.\n\nతొమ్మిది బొమ్మల పుస్తకాలను చూడండి. 10 నుంచి 100 వరకు ముక్కలను ఎంచుకుని ఒక్కొక్కటిగా సరైన చోటికి లాగండి. ముక్కలను తిప్పండి, సూచనలు పొందండి లేదా టైమర్‌తో ఆడండి.\n\nప్రకటనలు, ఖాతా లేదా కొనుగోళ్లు లేకుండా ఆఫ్‌లైన్‌లో ఆడండి. మీ పురోగతి మీ పరికరంలో సేవ్ అవుతుంది. 31 భాషల్లో ఒకదాన్ని ఎంచుకోండి లేదా పరికరం భాషను ఉపయోగించండి.",
+    "review": "మీరు సైన్ ఇన్ చేయకుండా ఆడవచ్చు. ప్రారంభించడానికి ఒక చిత్రాన్ని ఎంచుకోండి. కెమెరాను ఉపయోగించడం ఐచ్ఛికం.",
+    "keywords": "పజిల్స్,జంతువులు,ఫోటోలు,ఆఫ్లైన్",
+    "release-notes": "31 భాషల్లో ఒకదాన్ని ఎంచుకోండి లేదా పరికరం భాషను ఉపయోగించండి."
+  },
+  "th-TH": {
+    "title": "Puzzley",
+    "subtitle": "จิ๊กซอว์ภาพ",
+    "short": "ต่อจิ๊กซอว์ 162 ภาพ หรือสร้างจิ๊กซอว์จากรูปของคุณ",
+    "full": "ต่อจิ๊กซอว์ 162 ภาพ หรือสร้างจิ๊กซอว์จากรูปของคุณ\n\nสำรวจหนังสือภาพ 9 เล่ม เลือกจำนวนชิ้นตั้งแต่ 10 ถึง 100 ชิ้น แล้วลากแต่ละชิ้นไปวางให้ถูกตำแหน่ง ลองหมุนชิ้นส่วน ใช้คำใบ้ หรือเล่นแบบจับเวลา\n\nเล่นออฟไลน์ได้โดยไม่มีโฆษณา ไม่ต้องสมัครบัญชีหรือซื้อของ ความคืบหน้าจะบันทึกไว้ในอุปกรณ์ เลือกได้จาก 31 ภาษา หรือใช้ภาษาของอุปกรณ์",
+    "review": "คุณสามารถเล่นได้โดยไม่ต้องลงชื่อเข้าใช้ เลือกภาพเพื่อเริ่มต้น การใช้กล้องเป็นตัวเลือก",
+    "keywords": "ปริศนา,สัตว์,ภาพถ่าย,ออฟไลน์",
+    "release-notes": "เลือกได้จาก 31 ภาษา หรือใช้ภาษาของอุปกรณ์"
+  },
+  "tl-PH": {
+    "title": "Puzzley",
+    "subtitle": "Palaisipang larawan",
+    "short": "Buuin ang 162 puzzle o gumawa ng puzzle mula sa sarili mong larawan.",
+    "full": "Buuin ang 162 puzzle o gumawa ng puzzle mula sa sarili mong larawan.\n\nTuklasin ang siyam na aklat na may mga larawan. Pumili ng 10 hanggang 100 piraso at i-drag ang bawat isa sa tamang lugar. Iikot ang mga piraso, humingi ng pahiwatig o maglaro nang may timer.\n\nMaglaro offline nang walang ad, account o kailangang bilhin. Sa device mo naka-save ang iyong progreso. Pumili sa 31 wika o gamitin ang wika ng device.",
+    "review": "Maaari kang maglaro nang walang pag-sign in. Pumili ng isang larawan upang magsimula. Ang paggamit ng camera ay opsyonal.",
+    "keywords": "Mga puzzle,hayop,larawan,offline",
+    "release-notes": "Pumili sa 31 wika o gamitin ang wika ng device."
+  },
+  "tr-TR": {
+    "title": "Puzzley",
+    "subtitle": "Resimli yapbozlar",
+    "short": "162 yapbozu tamamla veya kendi fotoğrafını yapboza dönüştür.",
+    "full": "162 yapbozu tamamla veya kendi fotoğrafını yapboza dönüştür.\n\nDokuz resimli kitabı keşfet. 10 ile 100 arasında parça seçip parçaları yerlerine sürükle. Parçaları döndür, ipuçlarından yararlan veya zamana karşı oyna.\n\nReklam, hesap veya satın alma olmadan çevrimdışı oyna. İlerlemen cihazında saklanır. 31 dilden birini seç veya cihazının dilini kullan.",
+    "review": "İmza atmadan oynayabilirsiniz. Başlamak için bir resim seçin. Kamerayı kullanmak isteğe bağlıdır.",
+    "keywords": "bulmacalar,hayvanlar,fotoğraflar,çevrimdışı",
+    "release-notes": "31 dilden birini seç veya cihazının dilini kullan."
+  },
+  "uk-UA": {
+    "title": "Puzzley",
+    "subtitle": "Пазли з малюнками",
+    "short": "Складіть 162 пазли або створіть пазл із власного фото.",
+    "full": "Складіть 162 пазли або створіть пазл із власного фото.\n\nРозгорніть дев’ять книжок із малюнками. Виберіть від 10 до 100 деталей і перетягніть їх на місце. Обертайте деталі, користуйтеся підказками або грайте на час.\n\nГрайте без інтернету, реклами, реєстрації та покупок. Прогрес зберігається на пристрої. Виберіть одну з 31 мови або скористайтеся мовою пристрою.",
+    "review": "Ви можете грати без входу. Виберіть зображення, щоб почати. Використання камери є необов'язковим.",
+    "keywords": "головоломки,тячі,фото,offline",
+    "release-notes": "Виберіть одну з 31 мови або скористайтеся мовою пристрою."
+  },
+  "ur-PK": {
+    "title": "Puzzley",
+    "subtitle": "تصویری پہیلیاں",
+    "short": "۱۶۲ تصویری پہیلیاں حل کریں یا اپنی تصویر سے پہیلی بنائیں۔",
+    "full": "۱۶۲ تصویری پہیلیاں حل کریں یا اپنی تصویر سے پہیلی بنائیں۔\n\nنو تصویری کتابیں دیکھیں۔ ۱۰ سے ۱۰۰ تک ٹکڑے منتخب کریں اور انہیں کھینچ کر صحیح جگہ پر رکھیں۔ ٹکڑے گھمائیں، اشارہ لیں یا ٹائمر لگا کر کھیلیں۔\n\nاشتہارات، اکاؤنٹ یا خریداری کے بغیر آف لائن کھیلیں۔ آپ کی پیش رفت آپ کے آلے پر محفوظ رہتی ہے۔ ۳۱ زبانوں میں سے ایک منتخب کریں یا اپنے آلے کی زبان استعمال کریں۔",
+    "review": "آپ سائن ان کیے بغیر کھیل سکتے ہیں۔ شروع کرنے کے لیے تصویر کا انتخاب کریں۔ کیمرہ کا استعمال اختیاری ہے۔",
+    "keywords": "پہیلیاں,جانور,تصاویر,آف لائن",
+    "release-notes": "۳۱ زبانوں میں سے ایک منتخب کریں یا اپنے آلے کی زبان استعمال کریں۔"
+  },
+  "vi-VN": {
+    "title": "Puzzley",
+    "subtitle": "Ghép hình",
+    "short": "Ghép 162 bức tranh hoặc tạo trò ghép hình từ ảnh của bạn.",
+    "full": "Ghép 162 bức tranh hoặc tạo trò ghép hình từ ảnh của bạn.\n\nKhám phá chín cuốn truyện tranh. Chọn từ 10 đến 100 mảnh rồi kéo từng mảnh vào đúng chỗ. Thử xoay các mảnh, dùng gợi ý hoặc chơi tính giờ.\n\nChơi ngoại tuyến, không quảng cáo, không cần tài khoản hay mua hàng. Tiến độ được lưu trên thiết bị. Chọn một trong 31 ngôn ngữ hoặc dùng ngôn ngữ của thiết bị.",
+    "review": "Bạn có thể chơi mà không cần đăng nhập. Chọn một hình ảnh để bắt đầu. Sử dụng máy ảnh là tùy chọn.",
+    "keywords": "câu đố,động vật,hình ảnh,ngoại tuyến",
+    "release-notes": "Chọn một trong 31 ngôn ngữ hoặc dùng ngôn ngữ của thiết bị."
+  },
+  "zh-CN": {
+    "title": "Puzzley",
+    "subtitle": "图片拼图",
+    "short": "挑战162幅拼图，也可以用自己的照片制作拼图。",
+    "full": "挑战162幅拼图，也可以用自己的照片制作拼图。\n\n翻开九本图画书，选择10到100块拼片，拖动拼片把图案拼完整。你还可以旋转拼片、查看提示或挑战计时模式。\n\n支持离线游玩，无广告、无内购，也无需注册账号。进度保存在本机。 可从31种语言中选择，也可跟随设备语言。",
+    "review": "无需登录即可玩。 选择一张图片开始。 使用相机是可选的。",
+    "keywords": "谜题,动物,照片,离线",
+    "release-notes": "可从31种语言中选择，也可跟随设备语言。"
   }
 }

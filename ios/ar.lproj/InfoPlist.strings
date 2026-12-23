@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Puzzley";
+"NSCameraUsageDescription" = "التقط صورة لإنشاء لغز على هذا الجهاز.";
+"NSPhotoLibraryUsageDescription" = "حدد صورة لإنشاء لغز على هذا الجهاز.";

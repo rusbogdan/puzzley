@@ -412,3 +412,15 @@ h1 small::before,h1 small::after{content:"";background:#6354bb;width:.55em;heigh
 
 #languages [data-mode]{width:100%;margin-top:12px;background:var(--pale)}
 #languages [aria-pressed=true]{background:var(--purple);color:white}
+
+#languages{overflow-y:auto;touch-action:pan-y}
+#languages [data-mode]{min-height:44px}
+#books span,.chip span{overflow-wrap:anywhere;white-space:normal}
+#home button span,dialog button span{min-width:0;overflow-wrap:anywhere}
+#home button{max-width:100%}
+#home h2{overflow-wrap:anywhere}
+[dir=rtl] #books{text-align:right}
+[dir=rtl] #tray,[dir=rtl] #letters,[dir=rtl] .levels{direction:ltr}
+[dir=rtl] dialog .round.close{left:12px;right:auto}
+[dir=rtl] #earlier svg,[dir=rtl] #later svg{transform:scaleX(-1)}
+[dir=rtl] #joined{unicode-bidi:plaintext}

@@ -37,8 +37,8 @@ def bundle(match):
     return ""
 
 html = re.sub(r'  <script defer src="([a-z0-9-]+\.js)"></script>\n', bundle, html)
-if len(scripts) != 7 or html.count("</body>") != 1:
-    raise ValueError("Expected seven classic scripts and one body")
+if len(scripts) != 8 or html.count("</body>") != 1:
+    raise ValueError("Expected eight classic scripts and one body")
 html = html.replace("</body>", "\n".join(scripts) + "\n</body>")
 html = html.replace("</body>", f'<script type="text/plain" id="font-license">\n{license_text}\n</script>\n</body>')
 args.output.parent.mkdir(parents=True, exist_ok=True)

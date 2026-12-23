@@ -36,7 +36,7 @@ async function launch(tags,check){
 }
 (async()=>{
   try{
-    await launch(['de-DE','ro-MD','en-GB'],async(p,choose)=>{
+    await launch(['zz-ZZ','ro-MD','en-GB'],async(p,choose)=>{
       assert.equal(await p.textContent('#play'),'Joacă');
       await p.evaluate(k=>localStorage.setItem(k,'3'),score);
       await choose('ro');
@@ -50,7 +50,7 @@ async function launch(tags,check){
       assert.equal(await p.textContent('#play'),'Play again');
       assert.equal(await p.evaluate(()=>localStorage.getItem('puzzley:language')),null);
     });
-    await launch(['fr','ro-RO'],async p=>{
+    await launch(['zz-ZZ','ro-RO'],async p=>{
       assert.equal(await p.textContent('#play'),'Joacă din nou');
       assert.equal(await p.evaluate(k=>localStorage.getItem(k),score),'3');
     });

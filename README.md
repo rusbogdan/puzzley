@@ -24,7 +24,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 
 Open <http://127.0.0.1:8080/>. No npm install, sign-in or image upload is needed to play. See [the web guide](web/README.md) for controls, private photos, online images, puzzle cuts and browser tests.
 
-## 0.5.3 mobile candidate
+## 0.6.0 mobile candidate · 31 languages
 
 [Meet the Alidomia universe](docs/alidomia.md). The current source includes the new storybook art and arrangements. See the [publisher guide](publication.md) for reproduction steps, benchmarks and outstanding device tests. Run `npm ci`, `npx playwright install chromium webkit`, `npm run build:store` and `npm run test:store` to prepare the offline assets in out/mobile. Those assets are shared by [Android](android/README.md) and [iOS](ios/README.md).
 

@@ -11,7 +11,7 @@ async function exercise(browser) {
   const errors = [];
   context.on('page', page=>page.on('pageerror', e=>errors.push(e.message)));
   await context.addInitScript(()=>{
-    Object.defineProperty(navigator,'languages',{configurable:true,value:['fr-FR','ro-MD','en-GB']});
+    Object.defineProperty(navigator,'languages',{configurable:true,value:['zz-ZZ','ro-MD','en-GB']});
   });
   let p = await context.newPage();
   const language = ()=>p.getAttribute('html','lang');
@@ -44,11 +44,11 @@ async function exercise(browser) {
       assert(Object.hasOwn(catalogue,match[1]),path+' missing '+match[1]);
     }
   }
-  await change(['es','en-AU','ro']);
+  await change(['zz-ZZ','en-AU','ro']);
   assert.equal(await language(),'en');
   await change(['ro']);
   assert.equal(await language(),'ro');
-  await change(['rom','de']);
+  await change(['rom','zz-ZZ']);
   assert.equal(await language(),'en');
   await change(['RO-Latn-RO']);
   assert.equal(await language(),'ro');
@@ -66,7 +66,7 @@ async function exercise(browser) {
   }
   await p.click('#photo .close');
   await choose('en');
-  await change(['fr','ro']);
+  await change(['zz-ZZ','ro']);
   assert.equal(await language(),'en');
   await p.close();
   p = await context.newPage();
@@ -78,12 +78,12 @@ async function exercise(browser) {
   await p.click('#play');
   await p.waitForSelector('#tray button');
   await p.click('#tray button');
-  await p.evaluate(()=>{window.originalGame=game;window.puzzleyAndroidLocales=['de','en-CA','ro'];Language.refresh();});
+  await p.evaluate(()=>{window.originalGame=game;window.puzzleyAndroidLocales=['zz-ZZ','en-CA','ro'];Language.refresh();});
   assert.equal(await language(),'en');
   assert.equal(await p.getAttribute('#tray button','aria-pressed'),'true');
   assert.match(await p.getAttribute('#board','aria-label'),/^Puzzle board/);
   await p.click('#playingOptions');
-  await p.evaluate(()=>{window.puzzleyAndroidLocales=['de','ro-MD'];Language.refresh();});
+  await p.evaluate(()=>{window.puzzleyAndroidLocales=['zz-ZZ','ro-MD'];Language.refresh();});
   assert.equal(await p.textContent('#options h2'),'Opțiuni');
   assert.match(await p.getAttribute('#tray button','aria-label'),/^Piesa /);
   assert(await p.evaluate(()=>game===window.originalGame));

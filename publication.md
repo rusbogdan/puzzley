@@ -1,6 +1,6 @@
 # Puzzley publication
 
-Candidate 0.5.3 (build 8) for Android and iOS. Production application ID and proposed Apple bundle ID **com.rusbogdan.puzzley**. Both test shells append **.preview**. The iOS deployment floor is 16.0 on iPhone and iPad. Android installs from API 21 with WebView 88 or newer and targets API 36. No optional Apple entitlements are needed. Xcode supplies the ordinary signing entitlements.
+Candidate 0.6.0 (build 9) for Android and iOS. Production application ID and proposed Apple bundle ID **com.rusbogdan.puzzley**. Both test shells append **.preview**. The iOS deployment floor is 16.0 on iPhone and iPad. Android installs from API 21 with WebView 88 or newer and targets API 36. No optional Apple entitlements are needed. Xcode supplies the ordinary signing entitlements.
 
 This guide supersedes older download and release notes. The checked-in store images are Chromium browser previews. There is no evidence of a native Apple build, store signature, submission or approval for this candidate.
 
@@ -16,6 +16,7 @@ npm ci
 npx playwright install chromium webkit
 python3 scripts/publish.py preflight
 npm test
+npm run test:world
 npm run test:layout
 javac -encoding UTF-8 -d out/java android/src/com/rusbogdan/puzzley/NativeLanguage.java tests/NativeLanguageTest.java
 java -cp out/java com.rusbogdan.puzzley.NativeLanguageTest
@@ -45,11 +46,11 @@ adb install -r out/puzzley-preview.apk
 
 The build refreshes generated `out/mobile`, compiles Java and DEX, validates both bundle variants and checks the release manifest, asset bytes, APK identity, test signature and SDK levels. Inspect `out/puzzley-play-unsigned.xml` and `out/preview-badging.txt`. No requested permissions are expected. The release AAB contains no native libraries. The preview key in ignored `out/android-test.jks` is disposable and for local tests only. Keep it locally to update your own preview. A different preview certificate prevents in-place upgrades. Use a separate test device or profile to preserve old progress.
 
-`out/puzzley-0.5.3-8-android.zip` contains the same three files as `out/puzzley-0.5.3-8/`. Verify SHA256SUMS with `sha256sum -c SHA256SUMS` in that directory, `shasum -a 256 -c SHA256SUMS` on macOS or compare `Get-FileHash *.aab,*.apk` in PowerShell. Hashes are per build. Test keys and browser encoders can change the bytes. Preserve the approved output before rebuilding.
+`out/puzzley-0.6.0-9-android.zip` contains the same three files as `out/puzzley-0.6.0-9/`. Verify SHA256SUMS with `sha256sum -c SHA256SUMS` in that directory, `shasum -a 256 -c SHA256SUMS` on macOS or compare `Get-FileHash *.aab,*.apk` in PowerShell. Hashes are per build. Test keys and browser encoders can change the bytes. Preserve the approved output before rebuilding.
 
 ```text
-2a8372cd95db629d4acd66be9406e9ae1124defd7301470ccdf7f1ae1e1d6e4a  puzzley-play-unsigned.aab
-3250b35586cacc1ef0f239cd956a339caf23dfd04b82a0e8d6b626fbcffd139b  puzzley-preview.apk
+6a536e2f54c6dedffebf63950d63e90a4de2e89177b033a4115a3ea6731daabb  puzzley-play-unsigned.aab
+45a488b1866740ebcb1ab90c756556cadcf84fc3d61a08c3ff33fe9d1b408c5f  puzzley-preview.apk
 ```
 
 ### Publisher signing and Play tests
@@ -61,7 +62,7 @@ The build refreshes generated `out/mobile`, compiles Java and DEX, validates bot
 python3 scripts/publish.py sign --keystore "/private/upload.p12" --alias APPROVED_ALIAS --fingerprint "PLAY_UPLOAD_CERT_SHA256"
 ```
 
-The script compares the public certificate before signing, verifies the signature with jarsigner, revalidates the bundle and prints the SHA-256 of `out/puzzley-0.5.3-8/puzzley-0.5.3-8-upload.aab`. Keep it private. A failure leaves any pending file for inspection. No script submits a build.
+The script compares the public certificate before signing, verifies the signature with jarsigner, revalidates the bundle and prints the SHA-256 of `out/puzzley-0.6.0-9/puzzley-0.6.0-9-upload.aab`. Keep it private. A failure leaves any pending file for inspection. No script submits a build.
 
 For the existing Windows DPAPI workflow, use the publisher profile with its original protected files. Compare the upload certificate to Play first. Run `pwsh -File android/sign-upload.ps1` without any key creation switch. Check the printed hash of `out/Puzzley-Play.aab`, then run `keytool -printcert -jarfile out/Puzzley-Play.aab` and compare again. Keep the protected backup offline.
 
@@ -83,25 +84,31 @@ Only the publisher can confirm Developer Program membership, agreements and lega
 
 ```sh
 export DEVELOPMENT_TEAM="TEAM_ID_FROM_APPLE"
-python3 scripts/publish.py archive && open out/puzzley-0.5.3-8.xcarchive
+python3 scripts/publish.py archive && open out/puzzley-0.6.0-9.xcarchive
 ```
 
 **If any build, verification or export step fails, stop.** An archive folder alone proves nothing about validity. Do not upload it or continue in Organizer. Keep the log, archive, any partial export and matching `out/mobile` together in the original checkout. Compare the reported file under `Products/Applications/Puzzley.app/mobile/` inside the archive with the same relative path under `out/mobile/`. Correct the cause, then use a fresh checkout of the reviewed revision with an empty output directory. Repeat dependency setup, simulator verification and the archive command there. The script refuses existing archive and export paths before restaging. Proceed only after a successful exit and a printed IPA hash.
 
 Run `python3 -m unittest discover -s tests -p test_ios_bundle.py` on any platform to exercise the verifier with temporary app folders. This does not run Xcode.
 
-The Release archive is checked with codesign and its bundled assets are compared against staging. Local export writes `out/puzzley-0.5.3-8-export/` and prints the IPA hash. Preserve the archive and symbols. If export fails, inspect the archive and provisioning in Organizer. Review the privacy report and entitlements there, then use **Validate App**. Local verification cannot establish App Store acceptance. With separate approval choose Distribute App → App Store Connect, keep the tested number, complete export compliance, wait for processing, invite internal TestFlight users and test the exact build. External beta testing may require review.
+The Release archive is checked with codesign and its bundled assets are compared against staging. Local export writes `out/puzzley-0.6.0-9-export/` and prints the IPA hash. Preserve the archive and symbols. If export fails, inspect the archive and provisioning in Organizer. Review the privacy report and entitlements there, then use **Validate App**. Local verification cannot establish App Store acceptance. With separate approval choose Distribute App → App Store Connect, keep the tested number, complete export compliance, wait for processing, invite internal TestFlight users and test the exact build. External beta testing may require review.
 
 ## 4. Devices, languages and listing
 
-Fresh installs choose the first supported English or Romanian OS language, then English if neither matches. Test English, Romanian, French followed by Romanian, and an unsupported-only list. Change language, background, force quit, restart, return to System and change OS language. Check Ă Â Î Ș Ț and lowercase forms, symbol fallback, accessibility labels with VoiceOver and TalkBack, smallest screen and tablet windows, cutouts, rotation, sound interruptions, offline cold start, long sessions, memory, saves and upgrades from an older signed build. Record device, OS and pass/fail for each. Do not claim screen-reader support solely from labels.
+Fresh installs scan device preferences in order and fall back to English. Test French before Romanian, an unsupported language before Romanian, and an unsupported-only list. Test RTL navigation in Arabic, Persian and Urdu. Check Indic shaping, Thai marks and CJK glyphs with the actual system fonts. Change language, background, force quit, restart, return to System and change OS language. Check Ă Â Î Ș Ț and lowercase forms, symbol fallback, accessibility labels with VoiceOver and TalkBack, smallest screen and tablet windows, cutouts, rotation, sound interruptions, offline cold start, long sessions, memory, saves and upgrades from an older signed build. Record device, OS and pass/fail for each. Do not claim screen-reader support solely from labels.
 
-Use the EN/RO button to select System, English or Română. Completion and best stars stay in the original catalogue keys. Test all five counts, both cut styles, rotation, timed and untimed play, and clear-progress confirmation. Tap Privacy from the lobby. Check optional Gallery and Camera with permission denied, cancellation, no camera, invalid types, oversized files and process interruption. The OS controls picker and permission language. Apple purpose strings are in en.lproj and ro.lproj. On Android the external camera gets temporary URI access to a private cache file. Review cleanup and child safeguards for both system actions. No broad media permission is requested. The age band tunes timing for this session only. Never package the network-enabled web or developer variant.
+Use the current language code button to select System or a language. Completion and best stars stay in the original catalogue keys. Test all five counts, both cut styles, rotation, timed and untimed play, and clear-progress confirmation. Tap Privacy from the lobby. Check optional Gallery and Camera with permission denied, cancellation, no camera, invalid types, oversized files and process interruption. The OS controls picker and permission language. Review all 31 sets of Apple purpose strings in ios/*.lproj. On Android the external camera gets temporary URI access to a private cache file. Review cleanup and child safeguards for both system actions. No broad media permission is requested. The age band tunes timing for this session only. Never package the network-enabled web or developer variant.
 
-Use `store/listings.json` for en-US and ro-RO. Map the English and Romanian fields to each console's locale names. Use short and full on Play, subtitle, full and keywords on Apple, review for reviewer instructions, and release-notes for Play or Apple updates. Apple may omit What's New for a first release. Supply a real private reviewer contact and current legal copyright. Recheck rights to every illustration, music track, name and font including Nunito under web/OFL.txt.
+The 31 review locales are en-US, ro-RO, ar-SA, bn-BD, da-DK, de-DE, es-ES, fa-IR, fr-FR, hi-IN, id-ID, it-IT, ja-JP, ko-KR, mr-IN, ms-MY, nb-NO, nl-NL, pl-PL, pt-BR, ru-RU, sv-SE, ta-IN, te-IN, th-TH, tl-PH, tr-TR, uk-UA, ur-PK, vi-VN, zh-CN.
+
+The new translations are machine-assisted drafts. Obtain fluent review of the game, native prompts, in-game privacy information, screenshots and listing copy before release. Check that privacy wording matches the approved policy. The public support and privacy sources remain bilingual. Confirm hosting and local legal requirements separately. Check each console's supported languages before assigning copy. Map Filipino to fil where required, Norwegian to Bokmål, Portuguese to Brazil and Chinese to Simplified. Region variants share language content in the game. Do not assign unsupported text to an unrelated store language. See [Apple localization options](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/) and [Google Play translation guidance](https://support.google.com/googleplay/android-developer/answer/9844778).
+
+Maintain the English and Romanian source pairs and keep catalogue IDs fixed. Use the English phrase as the key in `web/world.js` for the other 29 languages. Update `NativeLanguage.java`, the Xcode localization references and `ios/*.lproj/InfoPlist.strings` with language changes. Run `npm run test:world` and the Java checks above, then `node tests/world.cjs out/mobile/index.html` after packaging. The tests check phrase coverage and selection behavior. They cannot establish linguistic accuracy.
+
+Use `store/listings.json` for the console fields. Use short and full on Play, subtitle, full and keywords on Apple, review for reviewer instructions, and release-notes for Play or Apple updates. Apple may omit What's New for a first release. Supply a real private reviewer contact and current legal copyright. Recheck rights to every illustration, music track, name and font including Nunito under web/OFL.txt.
 
 - Use `store/media/icon-512.png` and `store/media/feature-1024x500.png` for Play and the opaque 1024 AppIcon in the Xcode asset catalog for Apple. Brand graphics contain only the shared brand or artwork.
-- `python3 scripts/publish.py screens` rebuilds the review set in `store/browser-previews/{en-US,ro-RO}/`. It overwrites those drafts. Each language has eight gameplay scenes per profile. Phone and 7-inch tablet are 1920×1080, 10-inch tablet 2560×1440, iPhone 6.9-inch 2868×1320 and iPad 13-inch 2752×2064. The capture script uses the real board engine to place about 80% of 36, 64 and 100 pieces around the central characters. Keep faces intact when recapturing.
+- `python3 scripts/publish.py screens` rebuilds all 1,240 browser previews in `out/world-previews/`. Run this separately from packaging because both refresh staging. Use `python3 scripts/publish.py media` to recheck and package existing captures. Both commands refresh the tracked sample in `store/browser-previews/` (80 English and Romanian captures plus one phone sample per additional language) and write `out/puzzley-0.6.0-9-play-review.zip` and `out/puzzley-0.6.0-9-apple-review.zip` with listings, icons, graphics and SHA256SUMS. Preserve earlier reviews before regenerating. Each language has eight gameplay scenes per profile. Phone and 7-inch tablet are 1920×1080, 10-inch tablet 2560×1440, iPhone 6.9-inch 2868×1320 and iPad 13-inch 2752×2064. The capture script uses the real board engine to place about 80% of 36, 64 and 100 pieces around the central characters. Keep faces intact when recapturing.
 - Before submission recapture actual localized builds. On a booted simulator use `xcrun simctl io booted screenshot out/scene.png`. On Android use `adb shell screencap -p /sdcard/scene.png` then `adb pull /sdcard/scene.png out/scene.png`. Check orientation, safe areas, legibility, no alpha and no private photos or notifications. [Apple screenshot sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) allow 1–10 per set. [Google assets](https://support.google.com/googleplay/android-developer/answer/9866151) allow up to eight per device type. Use at least two overall and four or more for each supported phone and tablet group. Recheck any additional required slots.
 
 ## 5. Publisher declarations and release
@@ -117,7 +124,7 @@ Use `store/listings.json` for en-US and ro-RO. Map the English and Romanian fiel
 
 Linux, Node 24, JDK 21, Android platform 36, Build Tools 36.0.0, bundletool 1.18.2. The Chromium runs used a standalone headless executable because the Playwright browser CDN was inaccessible. To reproduce the Chromium subset only, export CHROMIUM_ONLY=1 for npm test and test:layout. Leave it unset for the normal full matrix. Use `node tests/cold-start.cjs` and `node tests/store.cjs chromium` after packaging.
 
-- Android build and verify passed with no requested permissions. The test signature verified under APK schemes v1, v2 and v3. Both variants matched the staged game files. Five Java locale fallback cases passed.
-- Chromium layout passed three cases at 67 DPR 1 and six DPR 3 viewports each, 219 case/viewport combinations. Media validation passed 80 distinct JPEGs, three PNGs, two localized listings and two bilingual source pages.
+- Android build and verify passed with no requested permissions. The test signature verified under APK schemes v1, v2 and v3. Both variants matched the staged game files. Java checked 31 native language choices and four fallback cases. Eight simulated bundle filesystem cases passed.
+- Chromium layout passed three cases at 67 DPR 1 and six DPR 3 viewports each, 219 case/viewport combinations. The source and staged Chromium tests exercised 31 language choices, reloads, direction and System resets. Media validation covers 1,240 JPEGs, three PNGs, 31 listings and two bilingual source pages.
 - Chromium passed 15 reported npm test groups, including 255 translation pairs, 162 stable catalogue entries, 324 artwork decodes, 20 cut combinations, 32 rotation fixtures, 60 challenge cases and five track renders. Language tests passed on web, staged store and single-file export. The staged store passed three persistent launches and ten viewports. The offline pack contains 324 WebP files.
 - Static checks parsed the Xcode project, scheme and plists. Linux did not run Swift, Xcode, simulator, Apple validation or export. WebKit, native Android runtime, real device upgrades, production signing, portal records, live policy URLs, tester access and store review remain unverified. The proposed numbers and compliance responses need publisher confirmation.

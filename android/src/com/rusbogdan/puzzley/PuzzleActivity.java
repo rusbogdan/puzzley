@@ -196,7 +196,7 @@ public final class PuzzleActivity extends Activity {
         Matcher engine = Pattern.compile("Chrome/(\\d+)").matcher(settings.getUserAgentString());
         if (engine.find() && Integer.parseInt(engine.group(1)) < 88) {
             web.loadDataWithBaseURL("https://" + ASSET_HOST + "/",
-                    NativeLanguage.updatePage(NativeLanguage.romanian(systemLocales())),
+                    NativeLanguage.updatePage(NativeLanguage.choose(systemLocales())),
                     "text/html", "UTF-8", null);
         } else web.loadUrl("https://" + ASSET_HOST + "/index.html");
     }
@@ -229,9 +229,9 @@ public final class PuzzleActivity extends Activity {
         web.evaluateJavascript("document.documentElement.lang", new ValueCallback<String>() {
             @Override public void onReceiveValue(String value) {
                 if (web == null) return;
-                boolean ro = "\"ro\"".equals(value)
-                    || (!"\"en\"".equals(value) && NativeLanguage.romanian(systemLocales()));
-                Toast.makeText(PuzzleActivity.this, NativeLanguage.cameraUnavailable(ro),
+                int language = value != null && value.matches("\"[a-z]{2}\"")
+                    ? NativeLanguage.choose(value.substring(1, 3)) : NativeLanguage.choose(systemLocales());
+                Toast.makeText(PuzzleActivity.this, NativeLanguage.cameraUnavailable(language),
                         Toast.LENGTH_SHORT).show();
             }
         });

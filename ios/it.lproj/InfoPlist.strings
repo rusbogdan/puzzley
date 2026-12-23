@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Puzzley";
+"NSCameraUsageDescription" = "Scatta una foto per creare un puzzle su questo dispositivo.";
+"NSPhotoLibraryUsageDescription" = "Selezionare una foto per creare un puzzle su questo dispositivo.";
